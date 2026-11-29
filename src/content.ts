@@ -7,7 +7,7 @@ import publicEs from './articles/public.es.md?raw'
 
 export type Language = 'en' | 'es'
 export type Translation = Record<Language, string>
-export const base = '/emho-initiative/'
+export const base = '/UTILearning/'
 export const text = (en: string, es: string): Translation => ({ en, es })
 
 export const projects = [

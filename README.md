@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, followed by `/emho-initiative/`.
+Open the URL printed by Vite, followed by `/UTILearning/`.
 English or Spanish is selected from the browser language and can be changed
 in the header. The preference stays on the device.
 
@@ -29,7 +29,7 @@ Spanish Markdown versions; their navigation metadata lives in `src/content.ts`.
 
 The Pages workflow publishes this repository independently. The existing
 `pigchip/pigchip` deployment also builds and nests this site at
-`https://aguzmancruz.com/emho-initiative/`, alongside the existing portfolio,
+`https://aguzmancruz.com/UTILearning/`, alongside the existing portfolio,
 One-DSA, and Local RAG. No Cloudflare Worker or DNS change is required.
 
 ## Assets and claims

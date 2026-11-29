@@ -6,7 +6,7 @@ test('production article deep links contain rendered content and canonical metad
   const html = await readFile('dist/blog/knowledge-should-be-a-shared-resource/index.html', 'utf8')
   assert.match(html, /Knowledge should be a shared resource/)
   assert.match(html, /Open code needs clear rights/)
-  assert.match(html, /rel="canonical" href="https:\/\/aguzmancruz.com\/emho-initiative\/blog\/knowledge-should-be-a-shared-resource\/"/)
+  assert.match(html, /rel="canonical" href="https:\/\/aguzmancruz.com\/UTILearning\/blog\/knowledge-should-be-a-shared-resource\/"/)
   assert.doesNotMatch(html, /<div id="root"><\/div>/)
 })
 
