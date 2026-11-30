@@ -20,3 +20,16 @@ npm run audio    # regenera public/audio con edge-tts (Python)
   [CC-CEDICT](https://cc-cedict.org/), licencia CC BY-SA 4.0.
 - Audio generado con voces neuronales de Microsoft Edge TTS.
 - Fuentes Noto Sans / Noto Sans SC (SIL Open Font License) vía Fontsource.
+
+## Derechos del contenido / Content rights
+
+El código de esta app sigue la licencia del repositorio. El contenido de la
+lección (oraciones y vocabulario de `src/data/lesson8.json`) y el audio de
+`public/audio` **no** se incluyen en ninguna licencia abierta: se usan con
+permiso del titular del material de Chino 100 y todos los derechos quedan
+reservados a sus titulares.
+
+The code follows the repository license. The lesson content
+(`src/data/lesson8.json`) and audio (`public/audio`) are **not** covered by any
+open license; they are used with permission and all rights remain with their
+owners.

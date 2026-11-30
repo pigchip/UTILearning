@@ -22,3 +22,12 @@ test('all project detail routes expose distinct public app destinations', async 
   const missing = await readFile('dist/404.html', 'utf8')
   assert.match(missing, /name="robots" content="noindex"/)
 })
+
+test('privacy policy is prerendered, linked from the footer, and in the sitemap', async () => {
+  const html = await readFile('dist/privacy/index.html', 'utf8')
+  assert.match(html, /<h1>Privacy policy<\/h1>/)
+  assert.match(html, /No personal data/)
+  assert.match(html, /contact@utilearning\.com/)
+  assert.match(await readFile('dist/index.html', 'utf8'), /href="\/privacy\/"/)
+  assert.match(await readFile('dist/sitemap.xml', 'utf8'), /https:\/\/utilearning\.com\/privacy\//)
+})

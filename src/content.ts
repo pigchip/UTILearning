@@ -4,6 +4,10 @@ import masteryEn from './articles/mastery.en.md?raw'
 import masteryEs from './articles/mastery.es.md?raw'
 import publicEn from './articles/public.en.md?raw'
 import publicEs from './articles/public.es.md?raw'
+import privacyEn from './legal/privacy.en.md?raw'
+import privacyEs from './legal/privacy.es.md?raw'
+
+export const privacy = { en: privacyEn, es: privacyEs }
 
 export type Language = 'en' | 'es'
 export type Translation = Record<Language, string>
@@ -92,7 +96,7 @@ export const articles = [
 
 export const routes = [
   '', 'blog/', ...projects.map(p => `projects/${p.id}/`),
-  ...articles.map(a => `blog/${a.slug}/`),
+  ...articles.map(a => `blog/${a.slug}/`), 'privacy/',
 ]
 
 export function pageMeta(path: string, language: Language) {
@@ -100,6 +104,7 @@ export function pageMeta(path: string, language: Language) {
   const article = articles.find(a => path === `blog/${a.slug}/`)
   if (project) return { title: `${project.name} · UTILearning`, description: project.description[language] }
   if (article) return { title: `${article.title[language]} · UTILearning`, description: article.excerpt[language] }
+  if (path === 'privacy/') return { title: text('Privacy policy · UTILearning', 'Aviso de privacidad · UTILearning')[language], description: text('UTILearning collects no personal data: no accounts, analytics, or cookies.', 'UTILearning no recopila datos personales: sin cuentas, analítica ni cookies.')[language] }
   if (path === 'blog/') return { title: 'Blog · UTILearning', description: text('Ideas, project notes, and learning in public.', 'Ideas, notas de proyectos y aprendizaje en abierto.')[language] }
   if (path && !routes.includes(path)) return { title: text('Page not found · UTILearning', 'Página no encontrada · UTILearning')[language], description: text('This page could not be found.', 'No se encontró esta página.')[language] }
   return { title: 'UTILearning · Knowledge, shared.', description: text('Free learning tools, open ideas, and thoughtful AI. Explore Chino 100, One-DSA, DSA Mastery, and Chino 100 Practice.', 'Herramientas gratuitas, ideas abiertas e IA consciente. Explora Chino 100, One-DSA, DSA Mastery y Chino 100 Practice.')[language] }

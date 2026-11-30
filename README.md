@@ -1,55 +1,128 @@
 # UTILearning
 
-A light, bilingual digital-public-goods showcase built with Vite, React,
-TypeScript, and Tailwind CSS, published at https://utilearning.com. It
-introduces Chino 100, One-DSA, DSA Mastery, and Chino 100 Practice through
-actual project screenshots, detail pages, and Markdown articles.
+Free, bilingual (English/Spanish) learning tools, published at
+**https://utilearning.com**. UTILearning is a static website that introduces
+and hosts four tools: Chino 100, Chino 100 Practice, One-DSA, and DSA Mastery.
 
-## Development
+- No accounts, analytics, ads, or cookies. See the [privacy policy](https://utilearning.com/privacy/).
+- Progress and preferences stay in the learner's browser.
+- Works on any modern browser; the practice app also works offline.
 
-```sh
-npm ci
-npm run dev
+Owner and maintainer: **Andrés Miguel Guzmán Cruz** (Mexico) —
+contact@utilearning.com.
+
+## Architecture
+
+```text
+             GitHub Actions (.github/workflows/pages.yml)
+   ┌───────────────┬──────────────────────┬──────────────────────┐
+   │ this repo     │ apps/chino-100-      │ pigchip/one-dsa      │ pigchip/chino-100
+   │ (Vite+React,  │ practice (Vite PWA)  │ (Vite+React)         │ (compiled site/)
+   │  prerendered) │                      │                      │
+   └──────┬────────┴──────────┬───────────┴──────────┬───────────┴──────┬──────
+          ▼                   ▼                      ▼                  ▼
+          /          /chino-100-practice/   /one-dsa/, /one-dsa/   /chino-100/
+                                             dsa-mastery/
+          └──────────── scripts/assemble.mjs → dist/ → GitHub Pages ───────────┘
 ```
 
-English or Spanish is selected from the browser language and can be changed
-in the header. The preference stays on the device.
+| Path | Source | Notes |
+| --- | --- | --- |
+| `/` | this repository (`src/`) | Showcase site, blog, privacy policy |
+| `/chino-100-practice/` | `apps/chino-100-practice` | Offline PWA, see its README |
+| `/one-dsa/`, `/one-dsa/dsa-mastery/` | build of [`pigchip/one-dsa`](https://github.com/pigchip/one-dsa) | Python runs in the browser via Pyodide |
+| `/chino-100/` | compiled `site/` of `pigchip/chino-100` | Source is private; not covered by this repository |
+| `/logo.svg` | `public/logo.svg` | Full logo; `/logo` redirects to it |
 
-## Build and publish
+Everything is static HTML, CSS, JavaScript, and media: there is no server
+code or database. Any static host (GitHub Pages, Cloudflare Pages, Netlify,
+nginx, Apache, an S3 bucket) can serve `dist/`.
+
+### Main technologies
+
+TypeScript, React 19, Vite, Tailwind CSS, react-markdown, Fontsource fonts
+(Inter, Playfair Display, Anton), and Node.js 22 for building. No proprietary
+or closed-source dependencies are required.
+
+### Repository layout
+
+```text
+src/
+  App.tsx            pages: home, projects, blog, privacy, 404
+  content.ts         project and article metadata (EN/ES), routes, page metadata
+  articles/*.md      blog articles, one Markdown file per language
+  legal/*.md         privacy policy (EN/ES)
+  Logo.tsx           animated SVG logo
+  language.ts        language preference (localStorage)
+  entry-server.tsx   server render entry used for prerendering
+scripts/
+  prerender.mjs      renders every route to static HTML + sitemap.xml + robots.txt
+  assemble.mjs       nests the other apps into dist/
+apps/chino-100-practice/   the Chino 100 Practice app
+public/                    images, logo, static files copied as-is
+tests/                     node:test checks on the built output
+```
+
+### Content format
+
+All content is plain text in open formats and can be copied, exported, or
+imported without special tools:
+
+- Articles and legal pages: Markdown (`src/articles`, `src/legal`).
+- Project and article metadata: TypeScript objects in `src/content.ts`.
+- Practice vocabulary and dictionary: JSON in `apps/chino-100-practice/src/data`.
+- Built site: HTML plus `sitemap.xml`.
+
+## Run locally
+
+Requirements: Node.js 22 or newer (CI uses 24) and npm.
+
+```sh
+git clone https://github.com/pigchip/UTILearning.git
+cd UTILearning
+npm ci
+npm run dev            # http://localhost:5173
+```
+
+## Build, test, and deploy
 
 ```sh
 npm run lint
-npm run build            # showcase site -> dist/
+npm run build            # showcase site -> dist/ (prerendered)
 npm run build:practice   # apps/chino-100-practice -> its own dist/
 npm run assemble         # nests the practice app into dist/chino-100-practice/
 npm test
+npx vite preview         # serve dist/ locally
 ```
 
-The build prerenders every known page into `dist`, plus a not-found page,
-sitemap, and metadata. Articles live in `src/articles` with English and
-Spanish Markdown versions; their navigation metadata lives in `src/content.ts`.
+`npm run build` empties `dist/`, so run `assemble` before `npm test`.
 
-The Pages workflow (`.github/workflows/pages.yml`) deploys a single site to the
-custom domain `utilearning.com` (DNS on Cloudflare, `www` redirects to the apex):
+Pushing to `main` runs `.github/workflows/pages.yml`, which builds every app,
+assembles `dist/`, runs the tests, and deploys to GitHub Pages. It also runs
+weekly and on demand so updates in the other repositories are picked up.
+To self-host, run the same steps and upload `dist/` to any static host.
 
-| Path | Source |
-| --- | --- |
-| `/` | this repository |
-| `/chino-100-practice/` | `apps/chino-100-practice` (offline PWA) |
-| `/chino-100/` | compiled `site/` from `pigchip/chino-100` |
-| `/one-dsa/`, `/one-dsa/dsa-mastery/` | build of `pigchip/one-dsa` |
+### Add an article or project
 
-The workflow runs on every push, on demand, and weekly so updates to the other
-repositories are picked up. Run it manually after changing them.
+1. Add `src/articles/<name>.en.md` and `<name>.es.md`.
+2. Register it in `articles` (or `projects`) in `src/content.ts`; routes,
+   prerendering, and the sitemap update automatically.
+3. Run the build and tests.
 
-## Assets and claims
+## Community
 
-The UTILearning identity comes from the supplied initiative artwork. Inter and
-Playfair Display are bundled locally through Fontsource, under their SIL
-Open Font Licenses. Screenshots show the actual project interfaces.
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1)
+- [Security policy](SECURITY.md)
+- [Privacy policy](https://utilearning.com/privacy/)
 
-These projects are not presented as certified DPGA registry entries.
-Free access and public source do not automatically imply an open-source
-license; the site asks readers to check each repository before reuse.
-Chino 100 is free to use, but its source remains private and no public source
-link is shown for it. Only its compiled website is published.
+## License
+
+The open license for this repository is pending and has not been granted
+yet. Until a `LICENSE` file is added, all rights are reserved by Andrés
+Miguel Guzmán Cruz. The UTILearning name and logo are not licensed for reuse.
+Chino 100 Practice's lesson content has its own terms: see
+`apps/chino-100-practice/README.md`.
+
+Fonts are bundled through Fontsource under the SIL Open Font License.
+These projects are not certified Digital Public Goods registry entries.
