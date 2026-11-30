@@ -31,3 +31,29 @@ test('privacy policy is prerendered, linked from the footer, and in the sitemap'
   assert.match(await readFile('dist/index.html', 'utf8'), /href="\/privacy\/"/)
   assert.match(await readFile('dist/sitemap.xml', 'utf8'), /https:\/\/utilearning\.com\/privacy\//)
 })
+
+test('every page is prerendered in English and Spanish with reciprocal hreflang, SEO-sized meta and valid JSON-LD', async () => {
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+  const localized = [...sitemap.matchAll(/<url><loc>https:\/\/utilearning\.com\/([^<]*)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<xhtml:link/g)].map(m => m[1])
+  assert.ok(localized.length >= 20 && localized.includes('es/') && localized.includes('es/privacy/'))
+  for (const path of localized) {
+    const html = await readFile(`dist/${path}index.html`, 'utf8')
+    const language = path.startsWith('es/') ? 'es' : 'en'
+    const english = path.replace(/^es\//, '')
+    assert.match(html, new RegExp(`<html lang="${language}">`), path)
+    assert.ok(html.includes(`<link rel="canonical" href="https://utilearning.com/${path}">`), path)
+    assert.ok(html.includes(`hreflang="en" href="https://utilearning.com/${english}"`), path)
+    assert.ok(html.includes(`hreflang="es" href="https://utilearning.com/es/${english}"`), path)
+    assert.ok(html.includes(`hreflang="x-default" href="https://utilearning.com/${english}"`), path)
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, path)
+    const title = html.match(/<title>(.*?)<\/title>/)[1]
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1]
+    assert.ok(title.length <= 65, `${path} title is ${title.length} chars`)
+    assert.ok(description.length >= 50 && description.length <= 160, `${path} description is ${description.length} chars`)
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
+    assert.ok(graph.some(node => node['@type'] === (english === '' ? 'WebSite' : 'BreadcrumbList')), path)
+    if (language === 'es') assert.doesNotMatch(html.match(/<main[\s\S]*<\/main>/)[0], /href="\/(blog|projects|privacy)\//, `${path} links to English pages`)
+  }
+  assert.match(sitemap, /<loc>https:\/\/utilearning\.com\/chino-100-practice\/<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/utilearning\.com\/one-dsa\/dsa-mastery\/<\/loc>/)
+})

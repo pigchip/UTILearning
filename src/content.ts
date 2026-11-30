@@ -12,11 +12,28 @@ export const privacy = { en: privacyEn, es: privacyEs }
 export type Language = 'en' | 'es'
 export type Translation = Record<Language, string>
 export const base = '/'
+export const origin = 'https://utilearning.com'
+export const languages = ['en', 'es'] as const
 export const text = (en: string, es: string): Translation => ({ en, es })
+
+// Spanish pages live under /es/; English keeps the unprefixed URLs.
+export function splitPath(fullPath: string): { language: Language; path: string } {
+  if (fullPath === 'es/' || fullPath.startsWith('es/')) return { language: 'es', path: fullPath.slice(3) }
+  return { language: 'en', path: fullPath }
+}
+export const localizedPath = (path: string, language: Language) => `${base}${language === 'es' ? 'es/' : ''}${path}`
+export function pathFromLocation() {
+  if (typeof window === 'undefined') return ''
+  const path = window.location.pathname
+  if (!path.startsWith(base)) return '404/'
+  return path.slice(base.length).replace(/\/?$/, '/').replace(/^\/$/, '')
+}
 
 export const projects = [
   {
     id: 'chino-100', name: 'Chino 100', number: '01', color: 'chino',
+    seoTitle: text('Chino 100 · Learn Mandarin Chinese free (HSK 1–2)', 'Chino 100 · Aprende chino mandarín gratis (HSK 1–2)'),
+    seoDescription: text('Free Mandarin course for Spanish speakers: HSK 1–2 vocabulary, character strokes, listening and mock oral exams. No account needed.', 'Curso gratis de chino mandarín para hispanohablantes: vocabulario HSK 1–2, trazos, audio y simulacros de examen oral. Sin cuenta.'),
     category: text('LANGUAGE & LEARNING', 'IDIOMAS Y APRENDIZAJE'),
     title: text('A new way to learn Mandarin.', 'Otra forma de aprender mandarín.'),
     description: text('Characters, conversations, and small moments of understanding. Practice Mandarin with a curriculum built for Spanish-speaking learners.', 'Caracteres, conversaciones y pequeños momentos de comprensión. Practica mandarín con un currículo para estudiantes hispanohablantes.'),
@@ -31,6 +48,8 @@ export const projects = [
   },
   {
     id: 'one-dsa', name: 'One-DSA', number: '02', color: 'patterns',
+    seoTitle: text('One-DSA · Python data structures & algorithm patterns', 'One-DSA · Patrones de estructuras de datos en Python'),
+    seoDescription: text('Free, open-source library of Python data structures and algorithm patterns with practice, references and a learning roadmap.', 'Biblioteca gratuita y de código abierto de patrones de estructuras de datos y algoritmos en Python, con práctica y ruta de estudio.'),
     category: text('CODE & KNOWLEDGE', 'CÓDIGO Y CONOCIMIENTO'),
     title: text('See the pattern. Build the solution.', 'Encuentra el patrón. Crea la solución.'),
     description: text('A place to connect algorithms, explore reusable patterns, and turn scattered notes into a clearer path through computer science.', 'Un espacio para conectar algoritmos, explorar patrones reutilizables y convertir apuntes dispersos en una ruta más clara por la informática.'),
@@ -45,6 +64,8 @@ export const projects = [
   },
   {
     id: 'dsa-mastery', name: 'DSA Mastery', number: '03', color: 'mastery',
+    seoTitle: text('DSA Mastery · Practice Python algorithms with recall', 'DSA Mastery · Practica algoritmos en Python gratis'),
+    seoDescription: text('Practice coding interview patterns in Python with active recall. Code runs in your browser, works offline, with optional on-device AI hints.', 'Practica patrones de entrevistas de programación en Python con recuperación activa. Corre en tu navegador, sin conexión y con IA local.'),
     category: text('PRACTICE & PROGRESS', 'PRÁCTICA Y PROGRESO'),
     title: text('Less memorizing. More understanding.', 'Menos memorizar. Más comprender.'),
     description: text('Recall first, write Python, and learn from your attempts. A focused practice companion with optional on-device AI hints.', 'Recuerda, escribe Python y aprende de tus intentos. Un compañero de práctica con pistas opcionales de IA en tu dispositivo.'),
@@ -59,6 +80,8 @@ export const projects = [
   },
   {
     id: 'chino-100-practice', name: 'Chino 100 Practice', number: '04', color: 'practice',
+    seoTitle: text('Chino 100 Practice · Write hanzi & pinyin with audio', 'Chino 100 Practice · Practica hanzi y pinyin con audio'),
+    seoDescription: text('Free Chinese writing practice: type each word in pinyin with tones and in hanzi, hear native-like audio, and review your mistakes. Works offline.', 'Práctica gratis de escritura china: escribe cada palabra en pinyin con tonos y en hanzi, escucha su audio y repasa tus errores. Sin conexión.'),
     category: text('WRITING & LISTENING', 'ESCRITURA Y AUDIO'),
     title: text('Write it. Hear it. Remember it.', 'Escríbelo. Escúchalo. Recuérdalo.'),
     description: text('Mark the words you do not know in a Chino 100 lesson, then type each one in pinyin and in hanzi until it sticks, hear it spoken, and review the words you missed most.', 'Marca las palabras que no conoces de una lección de Chino 100 y escribe cada una en pinyin y en hanzi hasta dominarla; escúchala y repasa las palabras en las que más fallaste.'),
@@ -78,19 +101,19 @@ export const articles = [
     slug: 'learning-mandarin-one-step-at-a-time', project: 'chino-100', category: text('PROJECT NOTES', 'NOTAS DE PROYECTO'),
     title: text('Learning Mandarin, one small step at a time.', 'Aprender mandarín, un pequeño paso a la vez.'),
     excerpt: text('Why characters, context, and a little repetition belong together.', 'Por qué los caracteres, el contexto y un poco de repetición van juntos.'),
-    reading: 3, body: { en: chinoEn, es: chinoEs },
+    reading: 3, published: '2026-10-13', updated: '2026-10-13', body: { en: chinoEn, es: chinoEs },
   },
   {
     slug: 'understanding-before-the-answer', project: 'dsa-mastery', category: text('LEARNING IN PUBLIC', 'APRENDER EN ABIERTO'),
     title: text('Understanding before the answer.', 'Comprender antes de responder.'),
     excerpt: text('A more thoughtful way to practice code patterns with active recall.', 'Una forma más consciente de practicar patrones con recuperación activa.'),
-    reading: 3, body: { en: masteryEn, es: masteryEs },
+    reading: 3, published: '2026-10-13', updated: '2026-10-13', body: { en: masteryEn, es: masteryEs },
   },
   {
     slug: 'knowledge-should-be-a-shared-resource', project: null, category: text('OUR APPROACH', 'NUESTRO ENFOQUE'),
     title: text('Knowledge should be a shared resource.', 'El conocimiento debería ser un recurso compartido.'),
     excerpt: text('Free access, transparent tools, and the work of building useful public goods.', 'Acceso gratuito, herramientas transparentes y el trabajo de crear bienes públicos útiles.'),
-    reading: 2, body: { en: publicEn, es: publicEs },
+    reading: 2, published: '2026-10-13', updated: '2026-11-29', body: { en: publicEn, es: publicEs },
   },
 ] as const
 
@@ -98,14 +121,15 @@ export const routes = [
   '', 'blog/', ...projects.map(p => `projects/${p.id}/`),
   ...articles.map(a => `blog/${a.slug}/`), 'privacy/',
 ]
+export const localizedRoutes = languages.flatMap(language => routes.map(path => localizedPath(path, language).slice(base.length)))
 
 export function pageMeta(path: string, language: Language) {
   const project = projects.find(p => path === `projects/${p.id}/`)
   const article = articles.find(a => path === `blog/${a.slug}/`)
-  if (project) return { title: `${project.name} · UTILearning`, description: project.description[language] }
-  if (article) return { title: `${article.title[language]} · UTILearning`, description: article.excerpt[language] }
+  if (project) return { title: project.seoTitle[language], description: project.seoDescription[language] }
+  if (article) return { title: `${article.title[language].replace(/\.$/, '')} · UTILearning`, description: article.excerpt[language] }
   if (path === 'privacy/') return { title: text('Privacy policy · UTILearning', 'Aviso de privacidad · UTILearning')[language], description: text('UTILearning collects no personal data: no accounts, analytics, or cookies.', 'UTILearning no recopila datos personales: sin cuentas, analítica ni cookies.')[language] }
-  if (path === 'blog/') return { title: 'Blog · UTILearning', description: text('Ideas, project notes, and learning in public.', 'Ideas, notas de proyectos y aprendizaje en abierto.')[language] }
+  if (path === 'blog/') return { title: text('Blog · Learning Mandarin and algorithms · UTILearning', 'Blog · Aprender chino y algoritmos · UTILearning')[language], description: text('Notes on learning Mandarin Chinese and Python algorithms, active recall, and building free open educational tools.', 'Notas sobre aprender chino mandarín y algoritmos en Python, recuperación activa y crear herramientas educativas abiertas.')[language] }
   if (path && !routes.includes(path)) return { title: text('Page not found · UTILearning', 'Página no encontrada · UTILearning')[language], description: text('This page could not be found.', 'No se encontró esta página.')[language] }
-  return { title: 'UTILearning · Knowledge, shared.', description: text('Free learning tools, open ideas, and thoughtful AI. Explore Chino 100, One-DSA, DSA Mastery, and Chino 100 Practice.', 'Herramientas gratuitas, ideas abiertas e IA consciente. Explora Chino 100, One-DSA, DSA Mastery y Chino 100 Practice.')[language] }
+  return { title: text('UTILearning · Free tools to learn Mandarin and Python', 'UTILearning · Aprende chino mandarín y Python gratis')[language], description: text('Free learning tools: practice Mandarin Chinese (hanzi, pinyin, audio) and Python data structures & algorithms. No account needed.', 'Herramientas gratuitas: practica chino mandarín (hanzi, pinyin, audio) y estructuras de datos y algoritmos en Python. Sin cuenta.')[language] }
 }

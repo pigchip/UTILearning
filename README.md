@@ -50,13 +50,15 @@ or closed-source dependencies are required.
 src/
   App.tsx            pages: home, projects, blog, privacy, 404
   content.ts         project and article metadata (EN/ES), routes, page metadata
+  seo.ts             <head> tags per page: canonical, hreflang, Open Graph, JSON-LD
   articles/*.md      blog articles, one Markdown file per language
   legal/*.md         privacy policy (EN/ES)
   Logo.tsx           animated SVG logo
-  language.ts        language preference (localStorage)
+  language.ts        remembers the language picked in the switch (localStorage)
   entry-server.tsx   server render entry used for prerendering
 scripts/
-  prerender.mjs      renders every route to static HTML + sitemap.xml + robots.txt
+  prerender.mjs      renders every route in English (/) and Spanish (/es/) to static
+                     HTML + sitemap.xml (with hreflang and lastmod) + robots.txt
   assemble.mjs       nests the other apps into dist/
 apps/chino-100-practice/   the Chino 100 Practice app
 public/                    images, logo, static files copied as-is
@@ -105,8 +107,10 @@ To self-host, run the same steps and upload `dist/` to any static host.
 ### Add an article or project
 
 1. Add `src/articles/<name>.en.md` and `<name>.es.md`.
-2. Register it in `articles` (or `projects`) in `src/content.ts`; routes,
-   prerendering, and the sitemap update automatically.
+2. Register it in `articles` (or `projects`) in `src/content.ts`; English and
+   Spanish routes, prerendering, structured data, and the sitemap update
+   automatically. Articles need `published`/`updated` dates; projects need an
+   `seoTitle` (≤ 60 characters) and `seoDescription` (≤ 155).
 3. Run the build and tests.
 
 ## Community
