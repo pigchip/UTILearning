@@ -75,7 +75,7 @@ function Line({ tokens, es, en, reply, showTranslation, selected, onToggle }) {
         className="play"
         aria-label={`Escuchar: ${text}`}
         title="Escuchar"
-        onClick={() => playSentence(text)}
+        onClick={() => playSentence(text, { voice: loadPrefs().voice })}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {ICONS.sound}
@@ -272,7 +272,7 @@ function useSyllablePulse(count) {
   return [active, follow]
 }
 
-function Practice({ word, onDone, onProgress, initial, muted, reps, onMiss }) {
+function Practice({ word, onDone, onProgress, initial, muted, reps, voice, onMiss }) {
   const entry = dictionary[word]
   const chars = [...word]
   const syllables = entry.pinyin.split(' ')
@@ -295,9 +295,9 @@ function Practice({ word, onDone, onProgress, initial, muted, reps, onMiss }) {
 
   const speak = useCallback(
     (delay = 0) => {
-      if (!muted) playWord(word, entry.meaning, { onZhStart: followAudio, delay })
+      if (!muted) playWord(word, entry.meaning, { onZhStart: followAudio, delay, voice })
     },
-    [muted, word, entry.meaning, followAudio],
+    [muted, word, entry.meaning, followAudio, voice],
   )
 
   useEffect(() => {
@@ -313,6 +313,15 @@ function Practice({ word, onDone, onProgress, initial, muted, reps, onMiss }) {
     speak(250)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word])
+
+  // Preview the new voice right away when it's switched.
+  const prevVoice = useRef(voice)
+  useEffect(() => {
+    if (prevVoice.current === voice) return
+    prevVoice.current = voice
+    speak()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voice])
 
   const submit = (text) => {
     if (!text.trim()) return
@@ -536,15 +545,20 @@ const PREFS_KEY = 'leccion8-practice-prefs'
 // v2: default reps 20 → 5. v3: hint modes (removed in v4; hints now always follow the first-try rule). v5: shuffle on by default.
 const PREFS_VERSION = 5
 
+const VOICES = {
+  female: { next: 'male', label: 'Voz femenina (cambiar a masculina)' },
+  male: { next: 'female', label: 'Voz masculina (cambiar a femenina)' },
+}
+
 function loadPrefs() {
-  const defaults = { v: PREFS_VERSION, muted: false, shuffle: true, reps: DEFAULT_REPS }
+  const defaults = { v: PREFS_VERSION, muted: false, shuffle: true, reps: DEFAULT_REPS, voice: 'female' }
   try {
     const saved = JSON.parse(localStorage.getItem(PREFS_KEY)) ?? {}
     if (!saved.v || saved.v < 2) delete saved.reps
     delete saved.hideHints
     delete saved.hints
     if (!saved.v || saved.v < 5) delete saved.shuffle
-    delete saved.voice
+    if (!VOICES[saved.voice]) delete saved.voice
     return { ...defaults, ...saved, v: PREFS_VERSION }
   } catch {
     return defaults
@@ -617,6 +631,18 @@ const ICONS = {
       <path d="M11 5 6 9H3v6h3l5 4V5z" />
       <path d="m16 9 6 6" />
       <path d="m22 9-6 6" />
+    </>
+  ),
+  female: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M12 15v7M9 19h6" />
+    </>
+  ),
+  male: (
+    <>
+      <circle cx="10" cy="14" r="6" />
+      <path d="M14.2 9.8 21 3M15 3h6v6" />
     </>
   ),
 }
@@ -929,6 +955,11 @@ function Flashcards({ words, onBack }) {
             active={!prefs.muted}
             onClick={() => toggle('muted')}
           />
+          <IconButton
+            icon={prefs.voice}
+            label={VOICES[prefs.voice].label}
+            onClick={() => setPrefs((p) => ({ ...p, voice: VOICES[p.voice].next }))}
+          />
           <IconButton icon="save" label="Guardar progreso y volver a las frases" onClick={saveAndExit} />
         </div>
         <AnimatePresence mode="wait">
@@ -964,6 +995,7 @@ function Flashcards({ words, onBack }) {
               key={`${run}-${order[index]}-${index}`}
               word={order[index]}
               muted={prefs.muted}
+              voice={prefs.voice}
               reps={prefs.reps}
               initial={index === session.index ? resume : null}
               onProgress={onProgress}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 
 const PRACTICE = 'apps/chino-100-practice'
+const VOICES = ['', '.m']
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'))
 const audioName = (text, suffix = '') => [...text].map((c) => c.codePointAt(0).toString(16)).join('-') + suffix + '.mp3'
 
@@ -34,14 +35,16 @@ test('chino-100-practice data is consistent and fully voiced', async () => {
           assert.ok(dictionary[t], `"${t}" is not in the dictionary`)
           used.add(t)
         }
-        await access(`${PRACTICE}/public/audio/${audioName(tokens.join(''))}`)
+        for (const v of VOICES) await access(`${PRACTICE}/public/audio/${audioName(tokens.join(''), v)}`)
       }
     }
   }
   for (const [word, entry] of Object.entries(dictionary)) {
     assert.ok(used.has(word), `"${word}" is never used`)
     assert.equal(entry.pinyin.split(' ').length, [...word].length, `${word} pinyin syllables`)
-    await access(`${PRACTICE}/public/audio/${audioName(word)}`)
-    await access(`${PRACTICE}/public/audio/${audioName(word, '.es')}`)
+    for (const v of VOICES) {
+      await access(`${PRACTICE}/public/audio/${audioName(word, v)}`)
+      await access(`${PRACTICE}/public/audio/${audioName(word, '.es' + v)}`)
+    }
   }
 })
