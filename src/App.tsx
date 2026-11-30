@@ -78,7 +78,7 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
   </div>
   const brand = <a className="brand" href={base} aria-label="UTILearning">
     <img src={`${base}images/emho-mark.webp`} width="48" height="48" alt="" />
-    <span><strong>UTI</strong><span>LEARNING</span></span>
+    <span className="wordmark">UTILearning</span>
   </a>
   const articleCards = (limit = articles.length) => <div className="article-grid">{articles.slice(0, limit).map((a, i) => <a className="article-card" href={`${base}blog/${a.slug}/`} key={a.slug}>
     <div className={`article-art art-${i}`} aria-hidden="true">{i === 0 ? <span>学</span> : i === 1 ? <Code2 size={54} strokeWidth={1} /> : <div className="orbit"><span /><span /><span /></div>}<ArrowUpRight size={22} /></div>
