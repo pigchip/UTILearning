@@ -78,8 +78,8 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
     {(['en', 'es'] as const).map(l => <button key={l} aria-pressed={language === l} onClick={() => chooseLanguage(l)} lang={l}>{l.toUpperCase()}</button>)}
   </div>
   const brand = <a className="brand" href={base} aria-label="UTILearning">
-    <span className="wordmark">UTILearning</span>
     <Logo />
+    <span className="brand-text"><span className="wordmark">UTILearning</span><span className="tagline">Evidence based · Multi-agent consensus · Human tested · Open source</span></span>
   </a>
   const articleCards = (limit = articles.length) => <div className="article-grid">{articles.slice(0, limit).map((a, i) => <a className="article-card" href={`${base}blog/${a.slug}/`} key={a.slug}>
     <div className={`article-art art-${i}`} aria-hidden="true">{i === 0 ? <span>学</span> : i === 1 ? <Code2 size={54} strokeWidth={1} /> : <div className="orbit"><span /><span /><span /></div>}<ArrowUpRight size={22} /></div>
