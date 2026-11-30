@@ -9,10 +9,10 @@ import Logo from './Logo'
 
 type Project = typeof projects[number]
 
-function Preview({ project, large = false, alt = '' }: { project: Project; large?: boolean; alt?: string }) {
+function Preview({ project, large = false, priority = large, alt = '' }: { project: Project; large?: boolean; priority?: boolean; alt?: string }) {
   const [failed, setFailed] = useState(false)
   return <div className={`project-preview ${project.color} ${large ? 'large-preview' : ''}`}>
-    {!failed && <img src={`${base}images/${project.image}`} alt={alt} loading={large ? 'eager' : 'lazy'} width={1200} height={833} onError={() => setFailed(true)} />}
+    {!failed && <img src={`${base}images/${project.image}`} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} width={1200} height={833} onError={() => setFailed(true)} />}
     {failed && <div className="preview-fallback">
       {project.id.startsWith('chino-100') ? <><span className="hanzi">你好</span><span>Chino 100</span><div className="preview-chips"><span>汉字</span><span>听力</span><span>练习</span></div></>
         : <><Code2 size={42} /><span>{project.name}</span><pre>{'def learn(pattern):\n    practice(pattern)\n    return understanding'}</pre></>}
@@ -34,7 +34,7 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
   const meta = pageMeta(path, language)
   const projectCard = (p: Project) => <a key={p.id} className={`project-card card-${p.color}`} href={href(`projects/${p.id}/`)}>
     <div className="card-top"><span className="eyebrow">{t(p.category)}</span><span>{p.number}</span></div>
-    <Preview project={p} />
+    <Preview project={p} priority={p === projects[0]} />
     <div className="card-caption"><div><h3>{p.name}</h3><p>{t(p.title)}</p></div><span className="circle-arrow"><ArrowUpRight size={23} /></span></div>
   </a>
 
@@ -65,14 +65,14 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
     <Globe2 size={15} aria-hidden="true" />
     {languages.map(l => <a key={l} href={localizedPath(notFound ? '' : path, l)} hrefLang={l} lang={l} aria-current={language === l ? 'true' : undefined} onClick={() => saveLanguage(l)}>{l.toUpperCase()}</a>)}
   </div>
-  const brand = <a className="brand" href={href('')} aria-label="UTILearning">
+  const brand = <a className="brand" href={href('')}>
     <Logo />
     <span className="brand-text"><span className="wordmark">UTILearning</span><span className="tagline">Evidence based · Multi-agent consensus · Human tested · Open source</span></span>
   </a>
-  const articleCards = (limit = articles.length) => <div className="article-grid">{articles.slice(0, limit).map((a, i) => <a className="article-card" href={href(`blog/${a.slug}/`)} key={a.slug}>
+  const articleCards = (Heading: 'h2' | 'h3' = 'h3') => <div className="article-grid">{articles.map((a, i) => <a className="article-card" href={href(`blog/${a.slug}/`)} key={a.slug}>
     <div className={`article-art art-${i}`} aria-hidden="true">{i === 0 ? <span>学</span> : i === 1 ? <Code2 size={54} strokeWidth={1} /> : <div className="orbit"><span /><span /><span /></div>}<ArrowUpRight size={22} /></div>
     <span className="eyebrow">{t(a.category)} <span className="reading-time">{a.reading} {t(text('MIN READ', 'MIN DE LECTURA'))}</span></span>
-    <h3>{t(a.title)}</h3><p>{t(a.excerpt)}</p>
+    <Heading>{t(a.title)}</Heading><p>{t(a.excerpt)}</p>
   </a>)}</div>
 
   return <>
@@ -127,7 +127,7 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
         <section className="writing-section wrap"><div className="section-heading"><div><span className="eyebrow">{t(text('NOTES FROM THE JOURNEY', 'NOTAS DEL CAMINO'))}</span><h2>{t(text('Ideas worth', 'Ideas que vale la pena'))} <em>{t(text('sharing.', 'compartir.'))}</em></h2></div><a className="text-link" href={href(`blog/`)}>{t(text('All writing', 'Todos los artículos'))}<ArrowUpRight size={18} /></a></div>{articleCards()}</section>
       </>}
       {project && <section className="project-detail wrap"><a className="breadcrumb" href={href(`#projects`)}>{t(text('Projects', 'Proyectos'))} / {project.name}</a><span className="eyebrow">{t(project.category)}</span><h1>{project.name}<em>{t(project.title)}</em></h1><p className="lead">{t(project.description)}</p><div className="detail-actions"><a className="button primary" href={project.live}>{t(text('Open the project', 'Abrir el proyecto'))}<ArrowUpRight size={19} /></a>{project.repository && <a className="button secondary" href={project.repository}><Github size={17} />{t(text('Explore the code', 'Explorar el código'))}</a>}</div><Preview project={project} large alt={t(text(`${project.name} screenshot`, `Captura de ${project.name}`))} /><div className="detail-grid"><div><span className="eyebrow">{t(text('WHAT YOU CAN DO', 'QUÉ PUEDES HACER'))}</span><h2>{t(text('A little practice.', 'Un poco de práctica.'))}<br /><em>{t(text('A new perspective.', 'Una nueva perspectiva.'))}</em></h2></div><ul>{project.features.map(f => <li key={f.en}><ArrowRight size={18} />{t(f)}</li>)}</ul></div><div className="transparency-note"><h3>{t(text('A note on access and AI', 'Una nota sobre acceso e IA'))}</h3><p>{t(text('These are free learning tools, not certified DPGA registry entries. Core practice does not require a cloud AI subscription. Optional browser AI needs compatible hardware and a separate model download. Source availability does not by itself grant reuse rights: check the repository license.', 'Son herramientas gratuitas de aprendizaje, no entradas certificadas del registro DPGA. La práctica básica no requiere una suscripción de IA en la nube. La IA opcional del navegador requiere hardware compatible y descargar un modelo. El acceso al código no concede derechos de reutilización: consulta su licencia.'))}</p>{!project.repository && <p>{t(text('Chino 100 is free to use; its source repository remains private.', 'Chino 100 es gratuito; su repositorio de código permanece privado.'))}</p>}</div></section>}
-      {path === 'blog/' && <section className="blog-index wrap"><span className="eyebrow">{t(text('LEARNING IN PUBLIC', 'APRENDER EN ABIERTO'))}</span><h1>{t(text('Ideas worth', 'Ideas para'))}<br /><em>{t(text('sharing.', 'compartir.'))}</em></h1><p className="lead">{t(text('Project notes, useful questions, and the things we learn along the way.', 'Notas de proyectos, preguntas útiles y lo que aprendemos en el camino.'))}</p>{articleCards()}</section>}
+      {path === 'blog/' && <section className="blog-index wrap"><span className="eyebrow">{t(text('LEARNING IN PUBLIC', 'APRENDER EN ABIERTO'))}</span><h1>{t(text('Ideas worth', 'Ideas para'))}<br /><em>{t(text('sharing.', 'compartir.'))}</em></h1><p className="lead">{t(text('Project notes, useful questions, and the things we learn along the way.', 'Notas de proyectos, preguntas útiles y lo que aprendemos en el camino.'))}</p>{articleCards('h2')}</section>}
       {article && <article className="article-page wrap"><a className="breadcrumb" href={href(`blog/`)}>Blog / {t(article.category)}</a><span className="eyebrow">{t(article.category)} · {article.reading} {t(text('MIN READ', 'MIN DE LECTURA'))}</span><h1>{t(article.title)}</h1><p className="lead">{t(article.excerpt)}</p><div className="prose"><Markdown remarkPlugins={[remarkGfm]} skipHtml>{article.body[language]}</Markdown></div>{article.project && <a className="button primary" href={href(`projects/${article.project}/`)}>{t(text('Meet the project', 'Conoce el proyecto'))}<ArrowUpRight size={18} /></a>}<a className="back-link" href={href(`blog/`)}>{t(text('Back to all writing', 'Volver a los artículos'))}<ArrowRight size={17} /></a></article>}
       {path === 'privacy/' && <article className="article-page wrap"><span className="eyebrow">{t(text('LEGAL', 'LEGAL'))}</span><h1>{t(text('Privacy policy', 'Aviso de privacidad'))}</h1><div className="prose"><Markdown remarkPlugins={[remarkGfm]} skipHtml>{privacy[language]}</Markdown></div><a className="back-link" href={href('')}>{t(text('Go home', 'Ir al inicio'))}<ArrowRight size={17} /></a></article>}
       {notFound && <section className="not-found wrap"><span className="eyebrow">404</span><h1>{t(text('A different', 'Un camino'))}<br /><em>{t(text('path awaits.', 'diferente.'))}</em></h1><p>{t(text('We couldn’t find that page. There’s still plenty to discover.', 'No encontramos esa página. Aún queda mucho por descubrir.'))}</p><a className="button primary" href={href('')}>{t(text('Go home', 'Ir al inicio'))}<ArrowRight size={18} /></a></section>}
