@@ -1,9 +1,7 @@
 const cache = new Map()
 let current = null
 // Bump when MP3s are regenerated so browsers don't play stale cached files.
-const AUDIO_VERSION = 'es-mx-dalia'
-// File suffix per voice; must match VOICES in scripts/gen-audio.py
-const VOICE_SUFFIX = { female: '', male: '.m' }
+const AUDIO_VERSION = 'piper-1'
 
 export function audioName(word, suffix = '') {
   // Must match audio_name() in scripts/gen-audio.py
@@ -68,14 +66,21 @@ function stopAll() {
  * Plays the Chinese pronunciation, then the Spanish meaning. A new call interrupts the previous one.
  * onZhStart(audio) fires when the Chinese clip starts, so the UI can sync to audio.currentTime.
  */
-export async function playWord(word, meaning, { onZhStart, delay = 0, voice = 'female' } = {}) {
-  const v = VOICE_SUFFIX[voice] ?? ''
+export async function playWord(word, meaning, { onZhStart, delay = 0 } = {}) {
   stopAll()
   const token = {}
   current = token
   const isCurrent = () => current === token
-  if (meaning) getAudio(audioName(word, '.es' + v)).preload = 'auto'
+  if (meaning) getAudio(audioName(word, '.es')).preload = 'auto'
   if (delay) await new Promise((r) => setTimeout(r, delay))
-  await play(audioName(word, v), word, 'zh-CN', isCurrent, onZhStart)
-  if (meaning) await play(audioName(word, '.es' + v), meaning.replace(/\s*\([^)]*\)/g, ''), 'es-MX', isCurrent)
+  await play(audioName(word), word, 'zh-CN', isCurrent, onZhStart)
+  if (meaning) await play(audioName(word, '.es'), meaning.replace(/\s*\([^)]*\)/g, ''), 'es-MX', isCurrent)
+}
+
+/** Plays a whole lesson sentence or reply in Chinese. */
+export function playSentence(text) {
+  stopAll()
+  const token = {}
+  current = token
+  return play(audioName(text), text, 'zh-CN', () => current === token)
 }

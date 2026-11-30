@@ -106,6 +106,87 @@ h2 {
   transform: translateY(-4px);
 }
 
+.pair {
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.line.reply {
+  margin-top: 2px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-soft);
+}
+
+.line.reply .sentence {
+  font-size: 1.6rem;
+}
+
+.play {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transform: translateY(2px);
+}
+
+.play:hover,
+.play:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.play svg {
+  width: 100%;
+  height: 100%;
+}
+
+.translation {
+  margin: 0 0 6px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.translation [lang='en'] {
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+.top-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.btn.small {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.license {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 8px 0 24px;
+}
+
+.license a {
+  color: inherit;
+}
+
 .sentence {
   font-size: 2rem;
   line-height: 1.7;

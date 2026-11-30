@@ -1,49 +1,555 @@
 {
   "title": "练习 · 口语活动",
-  "subtitle": "Básico 2 · Lección 8",
+  "subtitle": "Inspirado en Chino 100 · Básico 2 · Lección 8",
+  "license": "CC BY 4.0 · Andrés Miguel Guzmán Cruz · https://creativecommons.org/licenses/by/4.0/",
   "sections": [
     {
       "id": "a1",
       "title": "Actividad 1 · ¿Cómo te sientes?",
+      "titleEn": "Activity 1 · How do you feel?",
       "sentences": [
-        ["你", "今天", "身体", "怎么样", "？"],
-        ["你", "哪里", "不", "舒服", "？"],
-        ["你", "的", "头", "疼", "吗", "？"],
-        ["你", "的", "嗓子", "疼", "不", "疼", "？"],
-        ["你", "觉得", "有", "一点儿", "累", "吗", "？"]
+        {
+          "q": [
+            "你",
+            "今天",
+            "早上",
+            "身体",
+            "怎么样",
+            "？"
+          ],
+          "qEs": "¿Cómo te sientes hoy en la mañana?",
+          "qEn": "How do you feel this morning?",
+          "a": [
+            "我",
+            "今天",
+            "身体",
+            "很",
+            "好",
+            "，",
+            "谢谢",
+            "！"
+          ],
+          "aEs": "Hoy me siento muy bien, ¡gracias!",
+          "aEn": "I feel very well today, thanks!"
+        },
+        {
+          "q": [
+            "你",
+            "现在",
+            "哪里",
+            "不",
+            "舒服",
+            "？"
+          ],
+          "qEs": "¿Qué te molesta ahora?",
+          "qEn": "Where don't you feel well now?",
+          "a": [
+            "我",
+            "的",
+            "头",
+            "有",
+            "一点儿",
+            "疼",
+            "。"
+          ],
+          "aEs": "Me duele un poco la cabeza.",
+          "aEn": "My head hurts a little."
+        },
+        {
+          "q": [
+            "你",
+            "的",
+            "头",
+            "还",
+            "疼",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Todavía te duele la cabeza?",
+          "qEn": "Does your head still hurt?",
+          "a": [
+            "不",
+            "疼",
+            "了",
+            "，",
+            "我",
+            "觉得",
+            "好",
+            "一点儿",
+            "了",
+            "。"
+          ],
+          "aEs": "Ya no me duele, me siento un poco mejor.",
+          "aEn": "It doesn't hurt anymore, I feel a bit better."
+        },
+        {
+          "q": [
+            "你",
+            "今天",
+            "的",
+            "嗓子",
+            "疼",
+            "不",
+            "疼",
+            "？"
+          ],
+          "qEs": "¿Hoy te duele la garganta?",
+          "qEn": "Does your throat hurt today?",
+          "a": [
+            "嗓子",
+            "不",
+            "疼",
+            "，",
+            "头",
+            "有",
+            "一点儿",
+            "疼",
+            "。"
+          ],
+          "aEs": "La garganta no me duele; la cabeza me duele un poco.",
+          "aEn": "My throat doesn't hurt; my head hurts a little."
+        },
+        {
+          "q": [
+            "你",
+            "上课",
+            "以后",
+            "觉得",
+            "有",
+            "一点儿",
+            "累",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Te sientes un poco cansado después de clase?",
+          "qEn": "Do you feel a little tired after class?",
+          "a": [
+            "对",
+            "，",
+            "我",
+            "很",
+            "累",
+            "，",
+            "我",
+            "想",
+            "睡觉",
+            "。"
+          ],
+          "aEs": "Sí, estoy muy cansado, quiero dormir.",
+          "aEn": "Yes, I'm very tired, I want to sleep."
+        }
       ]
     },
     {
       "id": "a2",
       "title": "Actividad 2 · Hábitos y rutinas",
+      "titleEn": "Activity 2 · Habits and routines",
       "sentences": [
-        ["你", "每天", "几", "点", "起床", "？"],
-        ["你", "每天", "都", "运动", "吗", "？"],
-        ["你", "每天", "晚上", "几", "点", "睡觉", "？"],
-        ["你", "今天", "还", "想", "睡觉", "吗", "？"],
-        ["你", "每", "个", "星期", "都", "运动", "吗", "？"]
+        {
+          "q": [
+            "你",
+            "每天",
+            "早上",
+            "几",
+            "点",
+            "起床",
+            "？"
+          ],
+          "qEs": "¿A qué hora te levantas cada mañana?",
+          "qEn": "What time do you get up every morning?",
+          "a": [
+            "我",
+            "每天",
+            "早上",
+            "七",
+            "点",
+            "起床",
+            "。"
+          ],
+          "aEs": "Me levanto todos los días a las siete de la mañana.",
+          "aEn": "I get up at seven every morning."
+        },
+        {
+          "q": [
+            "你",
+            "每天",
+            "下午",
+            "都",
+            "运动",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Haces ejercicio todas las tardes?",
+          "qEn": "Do you exercise every afternoon?",
+          "a": [
+            "不",
+            "，",
+            "我",
+            "每",
+            "个",
+            "星期",
+            "运动",
+            "三",
+            "天",
+            "。"
+          ],
+          "aEs": "No, hago ejercicio tres días a la semana.",
+          "aEn": "No, I exercise three days a week."
+        },
+        {
+          "q": [
+            "你",
+            "每天",
+            "晚上",
+            "一般",
+            "几",
+            "点",
+            "睡觉",
+            "？"
+          ],
+          "qEs": "¿Normalmente a qué hora te duermes cada noche?",
+          "qEn": "What time do you usually go to bed at night?",
+          "a": [
+            "我",
+            "一般",
+            "晚上",
+            "十一",
+            "点",
+            "睡觉",
+            "。"
+          ],
+          "aEs": "Normalmente me duermo a las once de la noche.",
+          "aEn": "I usually go to bed at eleven at night."
+        },
+        {
+          "q": [
+            "你",
+            "今天",
+            "下午",
+            "还",
+            "想",
+            "睡觉",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Todavía quieres dormir hoy en la tarde?",
+          "qEn": "Do you still want to sleep this afternoon?",
+          "a": [
+            "不",
+            "想",
+            "，",
+            "我",
+            "想",
+            "去",
+            "运动",
+            "。"
+          ],
+          "aEs": "No, quiero ir a hacer ejercicio.",
+          "aEn": "No, I want to go exercise."
+        },
+        {
+          "q": [
+            "你",
+            "每",
+            "个",
+            "星期",
+            "都",
+            "跟",
+            "朋友",
+            "运动",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Haces ejercicio con amigos cada semana?",
+          "qEn": "Do you exercise with friends every week?",
+          "a": [
+            "对",
+            "，",
+            "我们",
+            "每",
+            "个",
+            "星期六",
+            "一起",
+            "运动",
+            "。"
+          ],
+          "aEs": "Sí, hacemos ejercicio juntos cada sábado.",
+          "aEn": "Yes, we exercise together every Saturday."
+        }
       ]
     },
     {
       "id": "a3",
       "title": "Actividad 3 · ¿Por qué?",
+      "titleEn": "Activity 3 · Why?",
       "sentences": [
-        ["你", "今天", "为什么", "不", "舒服", "？"],
-        ["你", "为什么", "不", "去", "运动", "？"],
-        ["你", "为什么", "不", "想", "去", "医院", "？"],
-        ["你", "为什么", "每天", "都", "早起", "？"],
-        ["你", "为什么", "想", "睡觉", "？"]
+        {
+          "q": [
+            "你",
+            "今天",
+            "早上",
+            "为什么",
+            "不",
+            "舒服",
+            "？"
+          ],
+          "qEs": "¿Por qué te sentías mal hoy en la mañana?",
+          "qEn": "Why didn't you feel well this morning?",
+          "a": [
+            "因为",
+            "我",
+            "昨天",
+            "晚上",
+            "没",
+            "睡觉",
+            "。"
+          ],
+          "aEs": "Porque anoche no dormí.",
+          "aEn": "Because I didn't sleep last night."
+        },
+        {
+          "q": [
+            "你",
+            "明天",
+            "为什么",
+            "不",
+            "去",
+            "运动",
+            "？"
+          ],
+          "qEs": "¿Por qué no vas a hacer ejercicio mañana?",
+          "qEn": "Why aren't you going to exercise tomorrow?",
+          "a": [
+            "因为",
+            "我",
+            "明天",
+            "要",
+            "上课",
+            "。"
+          ],
+          "aEs": "Porque mañana tengo clase.",
+          "aEn": "Because I have class tomorrow."
+        },
+        {
+          "q": [
+            "你",
+            "身体",
+            "不",
+            "舒服",
+            "，",
+            "为什么",
+            "不",
+            "想",
+            "去",
+            "医院",
+            "？"
+          ],
+          "qEs": "Te sientes mal, ¿por qué no quieres ir al hospital?",
+          "qEn": "You don't feel well, why don't you want to go to the hospital?",
+          "a": [
+            "因为",
+            "我",
+            "觉得",
+            "不",
+            "太",
+            "疼",
+            "。"
+          ],
+          "aEs": "Porque siento que no me duele mucho.",
+          "aEn": "Because I feel it doesn't hurt much."
+        },
+        {
+          "q": [
+            "你",
+            "为什么",
+            "每天",
+            "都",
+            "早起",
+            "运动",
+            "？"
+          ],
+          "qEs": "¿Por qué te levantas temprano todos los días a hacer ejercicio?",
+          "qEn": "Why do you get up early to exercise every day?",
+          "a": [
+            "因为",
+            "早上",
+            "运动",
+            "很",
+            "舒服",
+            "。"
+          ],
+          "aEs": "Porque hacer ejercicio en la mañana se siente muy bien.",
+          "aEn": "Because exercising in the morning feels great."
+        },
+        {
+          "q": [
+            "你",
+            "为什么",
+            "现在",
+            "想",
+            "睡觉",
+            "？"
+          ],
+          "qEs": "¿Por qué quieres dormir ahora?",
+          "qEn": "Why do you want to sleep now?",
+          "a": [
+            "因为",
+            "我",
+            "今天",
+            "有",
+            "一点儿",
+            "累",
+            "。"
+          ],
+          "aEs": "Porque hoy estoy un poco cansado.",
+          "aEn": "Because I'm a little tired today."
+        }
       ]
     },
     {
       "id": "a4",
       "title": "Actividad 4 · Vamos juntos",
+      "titleEn": "Activity 4 · Let's go together",
       "sentences": [
-        ["你", "想", "跟", "我", "一起", "去", "医院", "吗", "？"],
-        ["你", "想", "跟", "我", "一起", "去", "运动", "吗", "？"],
-        ["你", "明天", "想", "跟", "我", "一起", "上课", "吗", "？"],
-        ["你", "想", "跟", "谁", "一起", "去", "看病", "？"],
-        ["你", "每天", "跟", "谁", "一起", "运动", "？"]
+        {
+          "q": [
+            "你",
+            "明天",
+            "想",
+            "跟",
+            "我",
+            "一起",
+            "去",
+            "医院",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Quieres ir conmigo al hospital mañana?",
+          "qEn": "Do you want to go to the hospital with me tomorrow?",
+          "a": [
+            "好",
+            "，",
+            "我们",
+            "明天",
+            "早上",
+            "去",
+            "吧",
+            "。"
+          ],
+          "aEs": "Sí, vamos mañana en la mañana.",
+          "aEn": "OK, let's go tomorrow morning."
+        },
+        {
+          "q": [
+            "你",
+            "今天",
+            "晚上",
+            "想",
+            "跟",
+            "我",
+            "一起",
+            "去",
+            "运动",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Quieres ir a hacer ejercicio conmigo esta noche?",
+          "qEn": "Do you want to go exercise with me tonight?",
+          "a": [
+            "对不起",
+            "，",
+            "我",
+            "今天",
+            "晚上",
+            "要",
+            "上课",
+            "。"
+          ],
+          "aEs": "Lo siento, esta noche tengo clase.",
+          "aEn": "Sorry, I have class tonight."
+        },
+        {
+          "q": [
+            "你",
+            "明天",
+            "下午",
+            "想",
+            "跟",
+            "我",
+            "一起",
+            "上课",
+            "吗",
+            "？"
+          ],
+          "qEs": "¿Quieres ir a clase conmigo mañana en la tarde?",
+          "qEn": "Do you want to go to class with me tomorrow afternoon?",
+          "a": [
+            "想",
+            "，",
+            "我们",
+            "几",
+            "点",
+            "去",
+            "？"
+          ],
+          "aEs": "Sí, ¿a qué hora vamos?",
+          "aEn": "Yes, what time do we go?"
+        },
+        {
+          "q": [
+            "你",
+            "嗓子",
+            "疼",
+            "，",
+            "想",
+            "跟",
+            "谁",
+            "一起",
+            "去",
+            "看病",
+            "？"
+          ],
+          "qEs": "Te duele la garganta, ¿con quién quieres ir al médico?",
+          "qEn": "Your throat hurts, who do you want to see the doctor with?",
+          "a": [
+            "我",
+            "想",
+            "跟",
+            "朋友",
+            "一起",
+            "去",
+            "看病",
+            "。"
+          ],
+          "aEs": "Quiero ir al médico con un amigo.",
+          "aEn": "I want to see the doctor with a friend."
+        },
+        {
+          "q": [
+            "你",
+            "每天",
+            "早上",
+            "跟",
+            "谁",
+            "一起",
+            "运动",
+            "？"
+          ],
+          "qEs": "¿Con quién haces ejercicio cada mañana?",
+          "qEn": "Who do you exercise with every morning?",
+          "a": [
+            "我",
+            "每天",
+            "跟",
+            "我",
+            "朋友",
+            "一起",
+            "运动",
+            "。"
+          ],
+          "aEs": "Hago ejercicio todos los días con mi amigo.",
+          "aEn": "I exercise with my friend every day."
+        }
       ]
     }
   ]

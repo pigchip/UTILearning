@@ -2,12 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useAnimate } from 'motion/react'
 import lesson from './data/lesson8.json'
 import dictionary from './data/dictionary.json'
-import { playWord, stopAudio } from './audio.js'
+import { playSentence, playWord, stopAudio } from './audio.js'
 import { numbersToTones } from './pinyin.js'
 import { candidates, loadIme } from './ime.js'
 import { sfx } from './sfx.js'
 
 const STORAGE_KEY = 'leccion8-unknown-words'
+const TRANSLATION_KEY = 'leccion8-show-translation'
 const LONG_PRESS_MS = 450
 const DEFAULT_REPS = 5
 const REPS_OPTIONS = [5, 10, 15, 20]
@@ -16,7 +17,7 @@ const isWord = (token) => Boolean(dictionary[token])
 
 // Words in order of first appearance, used to sort flashcards.
 const wordOrder = lesson.sections
-  .flatMap((s) => s.sentences.flat())
+  .flatMap((s) => s.sentences.flatMap((x) => [...x.q, ...x.a]))
   .filter(isWord)
   .filter((w, i, all) => all.indexOf(w) === i)
 
@@ -65,7 +66,52 @@ function Word({ word, selected, onToggle }) {
   )
 }
 
+function Line({ tokens, es, en, reply, showTranslation, selected, onToggle }) {
+  const text = tokens.join('')
+  return (
+    <div className={`line${reply ? ' reply' : ''}`}>
+      <button
+        type="button"
+        className="play"
+        aria-label={`Escuchar: ${text}`}
+        title="Escuchar"
+        onClick={() => playSentence(text)}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {ICONS.sound}
+        </svg>
+      </button>
+      <div>
+        <span className="sentence" lang="zh-CN">
+          {tokens.map((t, j) =>
+            isWord(t) ? (
+              <Word key={j} word={t} selected={selected.has(t)} onToggle={onToggle} />
+            ) : (
+              <span key={j} className="punct">
+                {t}
+              </span>
+            ),
+          )}
+        </span>
+        {showTranslation && (
+          <p className="translation">
+            <span lang="es">{es}</span>
+            <span lang="en">{en}</span>
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function Reader({ selected, onToggle, onClear, onContinue }) {
+  const [showTranslation, setShowTranslation] = useState(() => localStorage.getItem(TRANSLATION_KEY) === '1')
+  const toggleTranslation = () =>
+    setShowTranslation((v) => {
+      localStorage.setItem(TRANSLATION_KEY, v ? '0' : '1')
+      return !v
+    })
+
   return (
     <>
       <header className="top">
@@ -73,7 +119,12 @@ function Reader({ selected, onToggle, onClear, onContinue }) {
           <h1 lang="zh-CN">{lesson.title}</h1>
           <p className="subtitle">{lesson.subtitle}</p>
         </div>
-        <p className="hint">Toca o mantén presionada una palabra que no conozcas para marcarla.</p>
+        <div className="top-side">
+          <p className="hint">Toca o mantén presionada una palabra que no conozcas para marcarla.</p>
+          <button type="button" className="btn ghost small" aria-pressed={showTranslation} onClick={toggleTranslation}>
+            {showTranslation ? 'Ocultar traducción' : 'Mostrar traducción'}
+          </button>
+        </div>
       </header>
 
       <main>
@@ -81,25 +132,24 @@ function Reader({ selected, onToggle, onClear, onContinue }) {
           <section key={section.id} className="section">
             <h2>{section.title}</h2>
             <ol className="sentences">
-              {section.sentences.map((tokens, i) => (
-                <li key={i} lang="zh-CN">
+              {section.sentences.map((s, i) => (
+                <li key={i}>
                   <span className="num">{i + 1}</span>
-                  <span className="sentence">
-                    {tokens.map((t, j) =>
-                      isWord(t) ? (
-                        <Word key={j} word={t} selected={selected.has(t)} onToggle={onToggle} />
-                      ) : (
-                        <span key={j} className="punct">
-                          {t}
-                        </span>
-                      ),
-                    )}
-                  </span>
+                  <div className="pair">
+                    <Line tokens={s.q} es={s.qEs} en={s.qEn} {...{ showTranslation, selected, onToggle }} />
+                    <Line tokens={s.a} es={s.aEs} en={s.aEn} reply {...{ showTranslation, selected, onToggle }} />
+                  </div>
                 </li>
               ))}
             </ol>
           </section>
         ))}
+        <p className="license">
+          Frases y respuestas originales, inspiradas en el vocabulario de Chino 100 · Lección 8 ·{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            CC BY 4.0
+          </a>
+        </p>
       </main>
 
       <footer className="bar">
@@ -222,7 +272,7 @@ function useSyllablePulse(count) {
   return [active, follow]
 }
 
-function Practice({ word, onDone, onProgress, initial, muted, reps, voice, onMiss }) {
+function Practice({ word, onDone, onProgress, initial, muted, reps, onMiss }) {
   const entry = dictionary[word]
   const chars = [...word]
   const syllables = entry.pinyin.split(' ')
@@ -245,9 +295,9 @@ function Practice({ word, onDone, onProgress, initial, muted, reps, voice, onMis
 
   const speak = useCallback(
     (delay = 0) => {
-      if (!muted) playWord(word, entry.meaning, { onZhStart: followAudio, delay, voice })
+      if (!muted) playWord(word, entry.meaning, { onZhStart: followAudio, delay })
     },
-    [muted, word, entry.meaning, followAudio, voice],
+    [muted, word, entry.meaning, followAudio],
   )
 
   useEffect(() => {
@@ -263,15 +313,6 @@ function Practice({ word, onDone, onProgress, initial, muted, reps, voice, onMis
     speak(250)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word])
-
-  // Preview the new voice right away when it's switched.
-  const prevVoice = useRef(voice)
-  useEffect(() => {
-    if (prevVoice.current === voice) return
-    prevVoice.current = voice
-    speak()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [voice])
 
   const submit = (text) => {
     if (!text.trim()) return
@@ -495,20 +536,15 @@ const PREFS_KEY = 'leccion8-practice-prefs'
 // v2: default reps 20 → 5. v3: hint modes (removed in v4; hints now always follow the first-try rule). v5: shuffle on by default.
 const PREFS_VERSION = 5
 
-const VOICES = {
-  female: { next: 'male', label: 'Voz femenina (cambiar a masculina)' },
-  male: { next: 'female', label: 'Voz masculina (cambiar a femenina)' },
-}
-
 function loadPrefs() {
-  const defaults = { v: PREFS_VERSION, muted: false, shuffle: true, reps: DEFAULT_REPS, voice: 'female' }
+  const defaults = { v: PREFS_VERSION, muted: false, shuffle: true, reps: DEFAULT_REPS }
   try {
     const saved = JSON.parse(localStorage.getItem(PREFS_KEY)) ?? {}
     if (!saved.v || saved.v < 2) delete saved.reps
     delete saved.hideHints
     delete saved.hints
     if (!saved.v || saved.v < 5) delete saved.shuffle
-    if (!VOICES[saved.voice]) delete saved.voice
+    delete saved.voice
     return { ...defaults, ...saved, v: PREFS_VERSION }
   } catch {
     return defaults
@@ -581,18 +617,6 @@ const ICONS = {
       <path d="M11 5 6 9H3v6h3l5 4V5z" />
       <path d="m16 9 6 6" />
       <path d="m22 9-6 6" />
-    </>
-  ),
-  female: (
-    <>
-      <circle cx="12" cy="9" r="6" />
-      <path d="M12 15v7M9 19h6" />
-    </>
-  ),
-  male: (
-    <>
-      <circle cx="10" cy="14" r="6" />
-      <path d="M14.2 9.8 21 3M15 3h6v6" />
     </>
   ),
 }
@@ -905,11 +929,6 @@ function Flashcards({ words, onBack }) {
             active={!prefs.muted}
             onClick={() => toggle('muted')}
           />
-          <IconButton
-            icon={prefs.voice}
-            label={VOICES[prefs.voice].label}
-            onClick={() => setPrefs((p) => ({ ...p, voice: VOICES[p.voice].next }))}
-          />
           <IconButton icon="save" label="Guardar progreso y volver a las frases" onClick={saveAndExit} />
         </div>
         <AnimatePresence mode="wait">
@@ -945,7 +964,6 @@ function Flashcards({ words, onBack }) {
               key={`${run}-${order[index]}-${index}`}
               word={order[index]}
               muted={prefs.muted}
-              voice={prefs.voice}
               reps={prefs.reps}
               initial={index === session.index ? resume : null}
               onProgress={onProgress}

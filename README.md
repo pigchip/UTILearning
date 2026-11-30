@@ -70,7 +70,7 @@ imported without special tools:
 
 - Articles and legal pages: Markdown (`src/articles`, `src/legal`).
 - Project and article metadata: TypeScript objects in `src/content.ts`.
-- Practice vocabulary and dictionary: JSON in `apps/chino-100-practice/src/data`.
+- Practice sentences, replies and dictionary: JSON in `apps/chino-100-practice/src/data` (CC BY 4.0).
 - Built site: HTML plus `sitemap.xml`.
 
 ## Run locally
@@ -120,8 +120,9 @@ To self-host, run the same steps and upload `dist/` to any static host.
 
 - **Code:** [MIT](LICENSE) © 2026 Andrés Miguel Guzmán Cruz.
 - **Written content** (articles, privacy policy, descriptions): [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
-- **Not licensed:** the UTILearning name and logo (trademarks), and Chino 100
-  Practice's lesson sentences and audio (see `apps/chino-100-practice/README.md`).
+- **Chino 100 Practice data and audio** (original sentences, replies, dictionary,
+  Piper-generated audio): CC BY 4.0, see `apps/chino-100-practice/README.md`.
+- **Not licensed:** the UTILearning name and logo (trademarks).
 - Fonts are bundled through Fontsource under the SIL Open Font License.
 
 These projects are not certified Digital Public Goods registry entries.

@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 scripts/.cache/
+
+# Piper zh downloads its g2pW model into the working directory
+g2pW/
+__pycache__/

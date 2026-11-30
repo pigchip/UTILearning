@@ -198,5 +198,125 @@
     "pinyin": "kàn bìng",
     "meaning": "ir al médico",
     "literal": "ver + enfermedad"
+  },
+  "早上": {
+    "pinyin": "zǎo shang",
+    "meaning": "mañana (temprano)",
+    "literal": "temprano + arriba"
+  },
+  "很": {
+    "pinyin": "hěn",
+    "meaning": "muy",
+    "literal": "muy"
+  },
+  "好": {
+    "pinyin": "hǎo",
+    "meaning": "bien, bueno",
+    "literal": "bueno"
+  },
+  "谢谢": {
+    "pinyin": "xiè xie",
+    "meaning": "gracias",
+    "literal": "agradecer + agradecer"
+  },
+  "现在": {
+    "pinyin": "xiàn zài",
+    "meaning": "ahora",
+    "literal": "aparecer + estar"
+  },
+  "了": {
+    "pinyin": "le",
+    "meaning": "partícula de cambio o acción completada",
+    "literal": "terminar"
+  },
+  "以后": {
+    "pinyin": "yǐ hòu",
+    "meaning": "después",
+    "literal": "con + detrás"
+  },
+  "对": {
+    "pinyin": "duì",
+    "meaning": "sí, correcto",
+    "literal": "correcto"
+  },
+  "七": {
+    "pinyin": "qī",
+    "meaning": "siete",
+    "literal": "siete"
+  },
+  "下午": {
+    "pinyin": "xià wǔ",
+    "meaning": "tarde",
+    "literal": "abajo + mediodía"
+  },
+  "三": {
+    "pinyin": "sān",
+    "meaning": "tres",
+    "literal": "tres"
+  },
+  "天": {
+    "pinyin": "tiān",
+    "meaning": "día",
+    "literal": "cielo, día"
+  },
+  "一般": {
+    "pinyin": "yì bān",
+    "meaning": "normalmente",
+    "literal": "uno + tipo"
+  },
+  "十一": {
+    "pinyin": "shí yī",
+    "meaning": "once",
+    "literal": "diez + uno"
+  },
+  "朋友": {
+    "pinyin": "péng you",
+    "meaning": "amigo",
+    "literal": "compañero + amigo"
+  },
+  "我们": {
+    "pinyin": "wǒ men",
+    "meaning": "nosotros",
+    "literal": "yo + (plural)"
+  },
+  "星期六": {
+    "pinyin": "xīng qī liù",
+    "meaning": "sábado",
+    "literal": "estrella + período + seis"
+  },
+  "因为": {
+    "pinyin": "yīn wèi",
+    "meaning": "porque",
+    "literal": "causa + por"
+  },
+  "昨天": {
+    "pinyin": "zuó tiān",
+    "meaning": "ayer",
+    "literal": "ayer + día"
+  },
+  "没": {
+    "pinyin": "méi",
+    "meaning": "no (en pasado)",
+    "literal": "no haber"
+  },
+  "要": {
+    "pinyin": "yào",
+    "meaning": "tener que, querer",
+    "literal": "querer"
+  },
+  "太": {
+    "pinyin": "tài",
+    "meaning": "demasiado, muy",
+    "literal": "demasiado"
+  },
+  "吧": {
+    "pinyin": "ba",
+    "meaning": "partícula de sugerencia (…, ¿no?)",
+    "literal": "(sugerencia)"
+  },
+  "对不起": {
+    "pinyin": "duì bu qǐ",
+    "meaning": "perdón, lo siento",
+    "literal": "frente + no + levantar"
   }
 }
