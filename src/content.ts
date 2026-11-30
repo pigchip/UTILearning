@@ -7,7 +7,7 @@ import publicEs from './articles/public.es.md?raw'
 
 export type Language = 'en' | 'es'
 export type Translation = Record<Language, string>
-export const base = '/UTILearning/'
+export const base = '/'
 export const text = (en: string, es: string): Translation => ({ en, es })
 
 export const projects = [
@@ -21,7 +21,7 @@ export const projects = [
       text('Character strokes, listening, and visual practice', 'Trazos, comprensión auditiva y práctica visual'),
       text('Sections, mock exams, and progress saved on your device', 'Práctica por secciones, simulacros y progreso en tu dispositivo'),
     ],
-    live: 'https://aguzmancruz.com/chino-100/',
+    live: 'https://utilearning.com/chino-100/',
     repository: null,
     image: 'chino-preview.webp',
   },
@@ -35,7 +35,7 @@ export const projects = [
       text('Practice, reference material, and a learning roadmap', 'Práctica, material de referencia y una ruta de aprendizaje'),
       text('An approachable workspace for building understanding', 'Un espacio accesible para construir conocimiento'),
     ],
-    live: 'https://aguzmancruz.com/one-dsa/',
+    live: 'https://utilearning.com/one-dsa/',
     repository: 'https://github.com/pigchip/one-dsa',
     image: 'one-dsa-preview.webp',
   },
@@ -49,9 +49,23 @@ export const projects = [
       text('Python runs in a dedicated browser worker', 'Python se ejecuta en un worker del navegador'),
       text('Deterministic feedback, with optional local AI wording', 'Retroalimentación determinista e IA local opcional'),
     ],
-    live: 'https://aguzmancruz.com/one-dsa/dsa-mastery/',
+    live: 'https://utilearning.com/one-dsa/dsa-mastery/',
     repository: 'https://github.com/pigchip/one-dsa',
     image: 'mastery-preview.webp',
+  },
+  {
+    id: 'chino-100-practice', name: 'Chino 100 Practice', number: '04', color: 'practice',
+    category: text('WRITING & LISTENING', 'ESCRITURA Y AUDIO'),
+    title: text('Write it. Hear it. Remember it.', 'Escríbelo. Escúchalo. Recuérdalo.'),
+    description: text('Mark the words you do not know in a Chino 100 lesson, then type each one in pinyin and in hanzi until it sticks, hear it spoken, and review the words you missed most.', 'Marca las palabras que no conoces de una lección de Chino 100 y escribe cada una en pinyin y en hanzi hasta dominarla; escúchala y repasa las palabras en las que más fallaste.'),
+    features: [
+      text('Pinyin and hanzi repetitions with a built-in tone and character keyboard', 'Repeticiones en pinyin y hanzi con teclado de tonos y caracteres integrado'),
+      text('Neural Mandarin audio with Spanish meanings, female or male voice', 'Audio en mandarín con significado en español, voz femenina o masculina'),
+      text('Works offline after the first visit, with an end-of-session error summary', 'Funciona sin conexión tras la primera visita, con resumen de errores al final'),
+    ],
+    live: 'https://utilearning.com/chino-100-practice/',
+    repository: 'https://github.com/pigchip/UTILearning/tree/main/apps/chino-100-practice',
+    image: 'practice-preview.webp',
   },
 ] as const
 
@@ -84,9 +98,9 @@ export const routes = [
 export function pageMeta(path: string, language: Language) {
   const project = projects.find(p => path === `projects/${p.id}/`)
   const article = articles.find(a => path === `blog/${a.slug}/`)
-  if (project) return { title: `${project.name} · EMHO Initiative`, description: project.description[language] }
-  if (article) return { title: `${article.title[language]} · EMHO Initiative`, description: article.excerpt[language] }
-  if (path === 'blog/') return { title: 'Blog · EMHO Initiative', description: text('Ideas, project notes, and learning in public.', 'Ideas, notas de proyectos y aprendizaje en abierto.')[language] }
-  if (path && !routes.includes(path)) return { title: text('Page not found · EMHO Initiative', 'Página no encontrada · EMHO Initiative')[language], description: text('This page could not be found.', 'No se encontró esta página.')[language] }
-  return { title: 'EMHO Initiative · Knowledge, shared.', description: text('Free learning tools, open ideas, and thoughtful AI. Explore Chino 100, One-DSA, and DSA Mastery.', 'Herramientas gratuitas, ideas abiertas e IA consciente. Explora Chino 100, One-DSA y DSA Mastery.')[language] }
+  if (project) return { title: `${project.name} · UTILearning`, description: project.description[language] }
+  if (article) return { title: `${article.title[language]} · UTILearning`, description: article.excerpt[language] }
+  if (path === 'blog/') return { title: 'Blog · UTILearning', description: text('Ideas, project notes, and learning in public.', 'Ideas, notas de proyectos y aprendizaje en abierto.')[language] }
+  if (path && !routes.includes(path)) return { title: text('Page not found · UTILearning', 'Página no encontrada · UTILearning')[language], description: text('This page could not be found.', 'No se encontró esta página.')[language] }
+  return { title: 'UTILearning · Knowledge, shared.', description: text('Free learning tools, open ideas, and thoughtful AI. Explore Chino 100, One-DSA, DSA Mastery, and Chino 100 Practice.', 'Herramientas gratuitas, ideas abiertas e IA consciente. Explora Chino 100, One-DSA, DSA Mastery y Chino 100 Practice.')[language] }
 }

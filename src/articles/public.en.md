@@ -1,4 +1,4 @@
-Useful knowledge becomes more valuable when more people can reach it. That is the starting point of EMHO Initiative: small, practical learning tools with clear limits and room for collaboration.
+Useful knowledge becomes more valuable when more people can reach it. That is the starting point of UTILearning: small, practical learning tools with clear limits and room for collaboration.
 
 ## Free access is a beginning
 
@@ -14,6 +14,6 @@ Check those terms before building on a project.
 
 ## Public-good ambition, honest claims
 
-EMHO is an initiative inspired by sharing knowledge as a public resource. The projects featured here are not presented as certified entries in the Digital Public Goods Alliance registry.
+UTILearning is an initiative inspired by sharing knowledge as a public resource. The projects featured here are not presented as certified entries in the Digital Public Goods Alliance registry.
 
 Our direction is evidence-informed learning, multiple perspectives, human judgment, and open collaboration. Those are commitments to work toward, not a substitute for evidence of impact.

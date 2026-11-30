@@ -1,4 +1,4 @@
-El conocimiento útil gana valor cuando más personas pueden acceder a él. Ese es el punto de partida de EMHO Initiative: herramientas pequeñas y prácticas, con límites claros y espacio para colaborar.
+El conocimiento útil gana valor cuando más personas pueden acceder a él. Ese es el punto de partida de UTILearning: herramientas pequeñas y prácticas, con límites claros y espacio para colaborar.
 
 ## El acceso gratuito es un comienzo
 
@@ -14,6 +14,6 @@ Revisa esas condiciones antes de construir sobre un proyecto.
 
 ## Aspiración pública, afirmaciones honestas
 
-EMHO se inspira en compartir el conocimiento como recurso público. Los proyectos aquí presentados no se anuncian como entradas certificadas del registro de la Digital Public Goods Alliance.
+UTILearning se inspira en compartir el conocimiento como recurso público. Los proyectos aquí presentados no se anuncian como entradas certificadas del registro de la Digital Public Goods Alliance.
 
 Nuestra dirección es aprender con evidencia, distintas perspectivas, criterio humano y colaboración abierta. Son compromisos que guían el trabajo, no un sustituto de la evidencia de impacto.

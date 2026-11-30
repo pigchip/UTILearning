@@ -1,8 +1,9 @@
-# EMHO Initiative
+# UTILearning
 
 A light, bilingual digital-public-goods showcase built with Vite, React,
-TypeScript, and Tailwind CSS. It introduces Chino 100, One-DSA, and DSA Mastery
-through actual project screenshots, detail pages, and Markdown articles.
+TypeScript, and Tailwind CSS, published at https://utilearning.com. It
+introduces Chino 100, One-DSA, DSA Mastery, and Chino 100 Practice through
+actual project screenshots, detail pages, and Markdown articles.
 
 ## Development
 
@@ -11,7 +12,6 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, followed by `/UTILearning/`.
 English or Spanish is selected from the browser language and can be changed
 in the header. The preference stays on the device.
 
@@ -19,7 +19,9 @@ in the header. The preference stays on the device.
 
 ```sh
 npm run lint
-npm run build
+npm run build            # showcase site -> dist/
+npm run build:practice   # apps/chino-100-practice -> its own dist/
+npm run assemble         # nests the practice app into dist/chino-100-practice/
 npm test
 ```
 
@@ -27,14 +29,22 @@ The build prerenders every known page into `dist`, plus a not-found page,
 sitemap, and metadata. Articles live in `src/articles` with English and
 Spanish Markdown versions; their navigation metadata lives in `src/content.ts`.
 
-The Pages workflow publishes this repository independently. The existing
-`pigchip/pigchip` deployment also builds and nests this site at
-`https://aguzmancruz.com/UTILearning/`, alongside the existing portfolio,
-One-DSA, and Local RAG. No Cloudflare Worker or DNS change is required.
+The Pages workflow (`.github/workflows/pages.yml`) deploys a single site to the
+custom domain `utilearning.com` (DNS on Cloudflare, `www` redirects to the apex):
+
+| Path | Source |
+| --- | --- |
+| `/` | this repository |
+| `/chino-100-practice/` | `apps/chino-100-practice` (offline PWA) |
+| `/chino-100/` | compiled `site/` from `pigchip/chino-100` |
+| `/one-dsa/`, `/one-dsa/dsa-mastery/` | build of `pigchip/one-dsa` |
+
+The workflow runs on every push, on demand, and weekly so updates to the other
+repositories are picked up. Run it manually after changing them.
 
 ## Assets and claims
 
-The EMHO identity comes from the supplied initiative artwork. Inter and
+The UTILearning identity comes from the supplied initiative artwork. Inter and
 Playfair Display are bundled locally through Fontsource, under their SIL
 Open Font Licenses. Screenshots show the actual project interfaces.
 

@@ -1,0 +1,202 @@
+{
+  "你": {
+    "pinyin": "nǐ",
+    "meaning": "tú",
+    "literal": "tú"
+  },
+  "今天": {
+    "pinyin": "jīn tiān",
+    "meaning": "hoy",
+    "literal": "ahora + día"
+  },
+  "身体": {
+    "pinyin": "shēn tǐ",
+    "meaning": "cuerpo, salud",
+    "literal": "cuerpo + cuerpo"
+  },
+  "怎么样": {
+    "pinyin": "zěn me yàng",
+    "meaning": "¿qué tal?, ¿cómo está?",
+    "literal": "cómo + así + forma"
+  },
+  "哪里": {
+    "pinyin": "nǎ lǐ",
+    "meaning": "dónde",
+    "literal": "cuál + dentro"
+  },
+  "不": {
+    "pinyin": "bù",
+    "meaning": "no",
+    "literal": "no"
+  },
+  "舒服": {
+    "pinyin": "shū fu",
+    "meaning": "cómodo, sentirse bien",
+    "literal": "relajar + servir"
+  },
+  "的": {
+    "pinyin": "de",
+    "meaning": "partícula posesiva (de, -'s)",
+    "literal": "de"
+  },
+  "头": {
+    "pinyin": "tóu",
+    "meaning": "cabeza",
+    "literal": "cabeza"
+  },
+  "疼": {
+    "pinyin": "téng",
+    "meaning": "doler",
+    "literal": "dolor"
+  },
+  "吗": {
+    "pinyin": "ma",
+    "meaning": "partícula de pregunta (¿…?)",
+    "literal": "¿?"
+  },
+  "嗓子": {
+    "pinyin": "sǎng zi",
+    "meaning": "garganta",
+    "literal": "garganta + (sufijo)"
+  },
+  "觉得": {
+    "pinyin": "jué de",
+    "meaning": "sentir, creer, parecer",
+    "literal": "sentir + obtener"
+  },
+  "有": {
+    "pinyin": "yǒu",
+    "meaning": "tener, haber",
+    "literal": "tener"
+  },
+  "一点儿": {
+    "pinyin": "yì diǎn r",
+    "meaning": "un poco",
+    "literal": "un + punto + (er)"
+  },
+  "累": {
+    "pinyin": "lèi",
+    "meaning": "cansado",
+    "literal": "cansado"
+  },
+  "每天": {
+    "pinyin": "měi tiān",
+    "meaning": "cada día, todos los días",
+    "literal": "cada + día"
+  },
+  "几": {
+    "pinyin": "jǐ",
+    "meaning": "¿cuántos? (números pequeños)",
+    "literal": "cuántos"
+  },
+  "点": {
+    "pinyin": "diǎn",
+    "meaning": "en punto (hora)",
+    "literal": "punto"
+  },
+  "起床": {
+    "pinyin": "qǐ chuáng",
+    "meaning": "levantarse (de la cama)",
+    "literal": "levantar + cama"
+  },
+  "都": {
+    "pinyin": "dōu",
+    "meaning": "todos, siempre",
+    "literal": "todo"
+  },
+  "运动": {
+    "pinyin": "yùn dòng",
+    "meaning": "hacer ejercicio, deporte",
+    "literal": "transportar + mover"
+  },
+  "晚上": {
+    "pinyin": "wǎn shang",
+    "meaning": "noche",
+    "literal": "tarde + arriba"
+  },
+  "睡觉": {
+    "pinyin": "shuì jiào",
+    "meaning": "dormir",
+    "literal": "dormir + sueño"
+  },
+  "还": {
+    "pinyin": "hái",
+    "meaning": "todavía, aún",
+    "literal": "aún"
+  },
+  "想": {
+    "pinyin": "xiǎng",
+    "meaning": "querer, pensar, extrañar",
+    "literal": "pensar"
+  },
+  "每": {
+    "pinyin": "měi",
+    "meaning": "cada",
+    "literal": "cada"
+  },
+  "个": {
+    "pinyin": "ge",
+    "meaning": "clasificador general",
+    "literal": "(unidad)"
+  },
+  "星期": {
+    "pinyin": "xīng qī",
+    "meaning": "semana",
+    "literal": "estrella + período"
+  },
+  "为什么": {
+    "pinyin": "wèi shén me",
+    "meaning": "¿por qué?",
+    "literal": "por + qué + (cosa)"
+  },
+  "去": {
+    "pinyin": "qù",
+    "meaning": "ir",
+    "literal": "ir"
+  },
+  "医院": {
+    "pinyin": "yī yuàn",
+    "meaning": "hospital",
+    "literal": "medicina + patio"
+  },
+  "早起": {
+    "pinyin": "zǎo qǐ",
+    "meaning": "levantarse temprano",
+    "literal": "temprano + levantar"
+  },
+  "跟": {
+    "pinyin": "gēn",
+    "meaning": "con",
+    "literal": "talón, seguir"
+  },
+  "我": {
+    "pinyin": "wǒ",
+    "meaning": "yo, me",
+    "literal": "yo"
+  },
+  "一起": {
+    "pinyin": "yì qǐ",
+    "meaning": "juntos",
+    "literal": "uno + levantar"
+  },
+  "明天": {
+    "pinyin": "míng tiān",
+    "meaning": "mañana (día siguiente)",
+    "literal": "brillante + día"
+  },
+  "上课": {
+    "pinyin": "shàng kè",
+    "meaning": "ir a clase, tener clase",
+    "literal": "subir + clase"
+  },
+  "谁": {
+    "pinyin": "shéi",
+    "meaning": "¿quién?",
+    "literal": "quién"
+  },
+  "看病": {
+    "pinyin": "kàn bìng",
+    "meaning": "ir al médico",
+    "literal": "ver + enfermedad"
+  }
+}

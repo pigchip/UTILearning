@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs",
+    "build:practice": "npm ci --prefix apps/chino-100-practice && npm run build --prefix apps/chino-100-practice",
+    "assemble": "node scripts/assemble.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"

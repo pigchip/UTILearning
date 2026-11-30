@@ -19,7 +19,7 @@ function Preview({ project, large = false }: { project: Project; large?: boolean
   return <div className={`project-preview ${project.color} ${large ? 'large-preview' : ''}`}>
     {!failed && <img src={`${base}images/${project.image}`} alt="" loading="lazy" onError={() => setFailed(true)} />}
     {failed && <div className="preview-fallback">
-      {project.id === 'chino-100' ? <><span className="hanzi">你好</span><span>Chino 100</span><div className="preview-chips"><span>汉字</span><span>听力</span><span>练习</span></div></>
+      {project.id.startsWith('chino-100') ? <><span className="hanzi">你好</span><span>Chino 100</span><div className="preview-chips"><span>汉字</span><span>听力</span><span>练习</span></div></>
         : <><Code2 size={42} /><span>{project.name}</span><pre>{'def learn(pattern):\n    practice(pattern)\n    return understanding'}</pre></>}
     </div>}
   </div>
@@ -37,6 +37,11 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
   const article = articles.find(a => path === `blog/${a.slug}/`)
   const notFound = !routes.includes(path)
   const meta = pageMeta(path, language)
+  const projectCard = (p: Project) => <a key={p.id} className={`project-card card-${p.color}`} href={`${base}projects/${p.id}/`}>
+    <div className="card-top"><span className="eyebrow">{t(p.category)}</span><span>{p.number}</span></div>
+    <Preview project={p} />
+    <div className="card-caption"><div><h3>{p.name}</h3><p>{t(p.title)}</p></div><span className="circle-arrow"><ArrowUpRight size={23} /></span></div>
+  </a>
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -71,9 +76,9 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
     <Globe2 size={15} aria-hidden="true" />
     {(['en', 'es'] as const).map(l => <button key={l} aria-pressed={language === l} onClick={() => chooseLanguage(l)} lang={l}>{l.toUpperCase()}</button>)}
   </div>
-  const brand = <a className="brand" href={base} aria-label="EMHO Initiative">
+  const brand = <a className="brand" href={base} aria-label="UTILearning">
     <img src={`${base}images/emho-mark.webp`} width="48" height="48" alt="" />
-    <span><strong>EMHO</strong><span>INITIATIVE</span></span>
+    <span><strong>UTI</strong><span>LEARNING</span></span>
   </a>
   const articleCards = (limit = articles.length) => <div className="article-grid">{articles.slice(0, limit).map((a, i) => <a className="article-card" href={`${base}blog/${a.slug}/`} key={a.slug}>
     <div className={`article-art art-${i}`} aria-hidden="true">{i === 0 ? <span>学</span> : i === 1 ? <Code2 size={54} strokeWidth={1} /> : <div className="orbit"><span /><span /><span /></div>}<ArrowUpRight size={22} /></div>
@@ -107,22 +112,22 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
           <div className="hero-bottom"><p>{t(text('Thoughtful tools for curious minds. We build free learning experiences that bring people, knowledge, and AI together.', 'Herramientas conscientes para mentes curiosas. Creamos experiencias gratuitas que conectan personas, conocimiento e IA.'))}</p>
             <a className="button primary" href="#projects">{t(text('Find your next discovery', 'Encuentra tu próximo descubrimiento'))}<ArrowDownIcon /></a>
           </div>
-          <div className="hero-caption"><span>{t(text('BUILT TO LEARN. DESIGNED TO SHARE.', 'CREADO PARA APRENDER. DISEÑADO PARA COMPARTIR.'))}</span><span>01 — 03</span></div>
+          <div className="hero-caption"><span>{t(text('BUILT TO LEARN. DESIGNED TO SHARE.', 'CREADO PARA APRENDER. DISEÑADO PARA COMPARTIR.'))}</span><span>01 — {String(projects.length).padStart(2, '0')}</span></div>
         </section>
         <section className="projects-section wrap" id="projects" aria-labelledby="projects-title">
-          <div className="section-heading"><div><span className="eyebrow">{t(text('A GROWING COLLECTION', 'UNA COLECCIÓN EN CRECIMIENTO'))}</span><h2 id="projects-title">{t(text('Small tools.', 'Pequeñas herramientas.'))} <em>{t(text('Bigger possibilities.', 'Grandes posibilidades.'))}</em></h2></div><span className="project-count">03 {t(text('PROJECTS', 'PROYECTOS'))}</span></div>
+          <div className="section-heading"><div><span className="eyebrow">{t(text('A GROWING COLLECTION', 'UNA COLECCIÓN EN CRECIMIENTO'))}</span><h2 id="projects-title">{t(text('Small tools.', 'Pequeñas herramientas.'))} <em>{t(text('Bigger possibilities.', 'Grandes posibilidades.'))}</em></h2></div><span className="project-count">{String(projects.length).padStart(2, '0')} {t(text('PROJECTS', 'PROYECTOS'))}</span></div>
           <div className="collage">
-            {projects.map(p => <a key={p.id} className={`project-card card-${p.color}`} href={`${base}projects/${p.id}/`}>
-              <div className="card-top"><span className="eyebrow">{t(p.category)}</span><span>{p.number}</span></div>
-              <Preview project={p} />
-              <div className="card-caption"><div><h3>{p.name}</h3><p>{t(p.title)}</p></div><span className="circle-arrow"><ArrowUpRight size={23} /></span></div>
-            </a>)}
-            <a href={`${base}projects/chino-100/`} className="feature-tile chinese-tile"><div><span className="eyebrow">CHINO 100</span><h3>{t(text('One character.', 'Un carácter.'))}<br /><em>{t(text('A world of meaning.', 'Un mundo de significado.'))}</em></h3></div><span className="character" aria-hidden="true">学</span><span className="tile-bottom">{t(text('MAKE LEARNING TANGIBLE', 'HAZ TANGIBLE EL APRENDIZAJE'))}<ArrowUpRight size={20} /></span></a>
-            <a href={`${base}projects/dsa-mastery/`} className="feature-tile code-tile"><span className="eyebrow">DSA MASTERY</span><div className="code-lines" aria-hidden="true"><span>def <b>grow</b>(curiosity):</span><span>    learn = <i>True</i></span><span>    <b>while</b> learn:</span><span>        practice()</span></div><span className="tile-bottom">{t(text('UNDERSTANDING > MEMORIZING', 'COMPRENDER > MEMORIZAR'))}<ArrowUpRight size={20} /></span></a>
-            <div className="feature-tile shared-tile"><span className="eyebrow">{t(text('THE COMMON THREAD', 'LO QUE NOS CONECTA'))}</span><div className="shared-icon"><Globe2 size={50} strokeWidth={1} /></div><h3>{t(text('Made for you.', 'Creado para ti.'))}<br /><em>{t(text('Open to everyone.', 'Abierto a todos.'))}</em></h3><p>{t(text('Free to explore. No account needed.', 'Explora gratis. Sin necesidad de cuenta.'))}</p></div>
+            <div className="collage-col">{projectCard(projects[0])}
+              <a href={`${base}projects/chino-100/`} className="feature-tile chinese-tile"><div><span className="eyebrow">CHINO 100</span><h3>{t(text('One character.', 'Un carácter.'))}<br /><em>{t(text('A world of meaning.', 'Un mundo de significado.'))}</em></h3></div><span className="character" aria-hidden="true">学</span><span className="tile-bottom">{t(text('MAKE LEARNING TANGIBLE', 'HAZ TANGIBLE EL APRENDIZAJE'))}<ArrowUpRight size={20} /></span></a>
+              <a href={`${base}projects/dsa-mastery/`} className="feature-tile code-tile"><span className="eyebrow">DSA MASTERY</span><div className="code-lines" aria-hidden="true"><span>def <b>grow</b>(curiosity):</span><span>    learn = <i>True</i></span><span>    <b>while</b> learn:</span><span>        practice()</span></div><span className="tile-bottom">{t(text('UNDERSTANDING > MEMORIZING', 'COMPRENDER > MEMORIZAR'))}<ArrowUpRight size={20} /></span></a>
+            </div>
+            <div className="collage-col">{projectCard(projects[1])}
+              <div className="feature-tile shared-tile"><span className="eyebrow">{t(text('THE COMMON THREAD', 'LO QUE NOS CONECTA'))}</span><div className="shared-icon"><Globe2 size={50} strokeWidth={1} /></div><h3>{t(text('Made for you.', 'Creado para ti.'))}<br /><em>{t(text('Open to everyone.', 'Abierto a todos.'))}</em></h3><p>{t(text('Free to explore. No account needed.', 'Explora gratis. Sin necesidad de cuenta.'))}</p></div>
+            </div>
+            <div className="collage-col">{projectCard(projects[2])}{projectCard(projects[3])}</div>
           </div>
         </section>
-        <section className="approach-section"><div className="wrap approach-inner"><div><span className="eyebrow">{t(text('THE EMHO APPROACH', 'EL ENFOQUE EMHO'))}</span><h2>{t(text('Human curiosity.', 'Curiosidad humana.'))}<br /><em>{t(text('Shared progress.', 'Progreso compartido.'))}</em></h2><p>{t(text('Technology matters most when it helps someone understand something new. Our approach starts with evidence, welcomes different perspectives, and keeps people at the center.', 'La tecnología importa cuando ayuda a comprender algo nuevo. Nuestro enfoque parte de la evidencia, valora distintas perspectivas y mantiene a las personas en el centro.'))}</p></div>
+        <section className="approach-section"><div className="wrap approach-inner"><div><span className="eyebrow">{t(text('THE UTILEARNING APPROACH', 'EL ENFOQUE UTILEARNING'))}</span><h2>{t(text('Human curiosity.', 'Curiosidad humana.'))}<br /><em>{t(text('Shared progress.', 'Progreso compartido.'))}</em></h2><p>{t(text('Technology matters most when it helps someone understand something new. Our approach starts with evidence, welcomes different perspectives, and keeps people at the center.', 'La tecnología importa cuando ayuda a comprender algo nuevo. Nuestro enfoque parte de la evidencia, valora distintas perspectivas y mantiene a las personas en el centro.'))}</p></div>
           <div className="principles">{[
             { icon: BookOpen, title: text('Evidence-based', 'Basado en evidencia'), description: text('Ground learning in clear content and practical feedback.', 'Apoyar el aprendizaje en contenido claro y retroalimentación práctica.') },
             { icon: Sparkles, title: text('Different perspectives', 'Distintas perspectivas'), description: text('An ambition for multi-agent consensus, guided by human judgment.', 'La aspiración de lograr consenso multiagente, guiado por el criterio humano.') },
@@ -137,7 +142,7 @@ export default function App({ initialPath = pathFromLocation() }: { initialPath?
       {article && <article className="article-page wrap"><a className="breadcrumb" href={`${base}blog/`}>Blog / {t(article.category)}</a><span className="eyebrow">{t(article.category)} · {article.reading} {t(text('MIN READ', 'MIN DE LECTURA'))}</span><h1>{t(article.title)}</h1><p className="lead">{t(article.excerpt)}</p><div className="prose"><Markdown remarkPlugins={[remarkGfm]} skipHtml>{article.body[language]}</Markdown></div>{article.project && <a className="button primary" href={`${base}projects/${article.project}/`}>{t(text('Meet the project', 'Conoce el proyecto'))}<ArrowUpRight size={18} /></a>}<a className="back-link" href={`${base}blog/`}>{t(text('Back to all writing', 'Volver a los artículos'))}<ArrowRight size={17} /></a></article>}
       {notFound && <section className="not-found wrap"><span className="eyebrow">404</span><h1>{t(text('A different', 'Un camino'))}<br /><em>{t(text('path awaits.', 'diferente.'))}</em></h1><p>{t(text('We couldn’t find that page. There’s still plenty to discover.', 'No encontramos esa página. Aún queda mucho por descubrir.'))}</p><a className="button primary" href={base}>{t(text('Go home', 'Ir al inicio'))}<ArrowRight size={18} /></a></section>}
     </main>
-    <footer className="site-footer"><div className="wrap"><div className="footer-top">{brand}<p>{t(text('Knowledge grows when', 'El conocimiento crece cuando'))}<br /><em>{t(text('we share it.', 'lo compartimos.'))}</em></p><a className="text-link" href="https://github.com/pigchip"><Github size={19} />GitHub<ArrowUpRight size={15} /></a></div><div className="footer-bottom"><span>© {import.meta.env.VITE_BUILD_YEAR} EMHO Initiative</span><span>{t(text('FREE TO LEARN. OPEN TO POSSIBILITY.', 'APRENDER GRATIS. EXPLORAR SIN LÍMITES.'))}</span><div><a href={base}>{t(text('Home', 'Inicio'))}</a><a href={`${base}blog/`}>Blog</a></div></div></div></footer>
+    <footer className="site-footer"><div className="wrap"><div className="footer-top">{brand}<p>{t(text('Knowledge grows when', 'El conocimiento crece cuando'))}<br /><em>{t(text('we share it.', 'lo compartimos.'))}</em></p><a className="text-link" href="https://github.com/pigchip"><Github size={19} />GitHub<ArrowUpRight size={15} /></a></div><div className="footer-bottom"><span>© {import.meta.env.VITE_BUILD_YEAR} UTILearning</span><span>{t(text('FREE TO LEARN. OPEN TO POSSIBILITY.', 'APRENDER GRATIS. EXPLORAR SIN LÍMITES.'))}</span><div><a href={base}>{t(text('Home', 'Inicio'))}</a><a href={`${base}blog/`}>Blog</a></div></div></div></footer>
   </>
 }
 

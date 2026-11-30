@@ -1,8 +1,10 @@
-name: Deploy EMHO Initiative
+name: Deploy UTILearning
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
 permissions:
   contents: read
   pages: write
@@ -15,14 +17,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: pigchip/chino-100
+          path: external/chino-100
+      - uses: actions/checkout@v4
+        with:
+          repository: pigchip/one-dsa
+          path: external/one-dsa
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/chino-100-practice/package-lock.json
+            external/one-dsa/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: npm run build:practice
+      - name: Build One-DSA
+        working-directory: external/one-dsa
+        run: npm ci && npm run build
+      - run: npm run assemble -- --chino-100 external/chino-100/site --one-dsa external/one-dsa/dist
       - run: npm test
+        env:
+          UTL_FULL: '1'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
