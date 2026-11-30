@@ -119,7 +119,7 @@ To self-host, run the same steps and upload `dist/` to any static host.
 ## License
 
 - **Code:** [MIT](LICENSE) © 2026 Andrés Miguel Guzmán Cruz.
-- **Written content** (articles, privacy policy, descriptions): [CC BY 4.0](LICENSE-CONTENT).
+- **Written content** (articles, privacy policy, descriptions): [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
 - **Not licensed:** the UTILearning name and logo (trademarks), and Chino 100
   Practice's lesson sentences and audio (see `apps/chino-100-practice/README.md`).
 - Fonts are bundled through Fontsource under the SIL Open Font License.
