@@ -118,11 +118,10 @@ To self-host, run the same steps and upload `dist/` to any static host.
 
 ## License
 
-The open license for this repository is pending and has not been granted
-yet. Until a `LICENSE` file is added, all rights are reserved by Andrés
-Miguel Guzmán Cruz. The UTILearning name and logo are not licensed for reuse.
-Chino 100 Practice's lesson content has its own terms: see
-`apps/chino-100-practice/README.md`.
+- **Code:** [MIT](LICENSE) © 2026 Andrés Miguel Guzmán Cruz.
+- **Written content** (articles, privacy policy, descriptions): [CC BY 4.0](LICENSE-CONTENT).
+- **Not licensed:** the UTILearning name and logo (trademarks), and Chino 100
+  Practice's lesson sentences and audio (see `apps/chino-100-practice/README.md`).
+- Fonts are bundled through Fontsource under the SIL Open Font License.
 
-Fonts are bundled through Fontsource under the SIL Open Font License.
 These projects are not certified Digital Public Goods registry entries.
